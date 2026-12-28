@@ -19,6 +19,8 @@ Most third-party swatch, quick-view, and wishlist plugins quietly break keyboard
 
 Cartessia is built the modern WordPress way — the **Interactivity API**, **Block API v3** (`block.json`), and **server-side rendering**. No jQuery, no framework runtime on your shop pages, and each block's script loads only where it's used. Every block renders on the server and is only *enhanced* by a little JavaScript, so it holds up for screen readers, search engines, and slow connections.
 
+🧪 **Try it before you install:** click **Live Preview** at the top of this page to open a demo store with every block on one page, right in your browser. Use it with only your keyboard.
+
 = 🧱 The Blocks =
 
 * 🎨 **Variation Swatches** — turn WooCommerce variation dropdowns into **colour, image, and button swatches**. A real radio-group (arrow-key navigable, selection announced), never colour alone — every swatch keeps an accessible name. It drives WooCommerce's own variation form, so add-to-cart, price, and stock stay correct, and a **no-JS fallback** keeps the native dropdowns working.
@@ -116,16 +118,16 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/c
 
 == Screenshots ==
 
-1. Variation Swatches on a product — accessible colour, image, and button styles, each with a name.
-2. Swatch settings on the attribute term screen — the Swatch colour picker and Swatch image media field.
-3. Quick View — the Centered modal preset with working add-to-cart and swatches inside.
-4. Quick View design presets — Side and Compact.
-5. Live Product Customizer — a custom-text field and priced options with the live total announced.
-6. Accessible Delivery Date Picker — the Calendar preset with disabled dates and keyboard focus.
-7. Delivery Date Picker design presets — Dropdown and Popover.
-8. Wishlist button states — Heart, Outline, and Text presets, with the saved ("Remove") state.
-9. Wishlist block — saved products in an accessible grid with a remove button on each.
-10. Block settings in the editor — pick a design preset and options for each block.
+1. Variation Swatches on a product page, replacing WooCommerce's dropdowns with named, keyboard-operable swatches.
+2. Swatch settings on the attribute term screen: a colour picker and a media-library image field.
+3. Quick View in the Centered layout, opened in a native dialog with add to cart inside.
+4. Quick View in the Side and Compact layouts.
+5. Live Product Customizer with an engraving field, priced gift options and the running total.
+6. Delivery Date Picker as an inline calendar, with unavailable dates and keyboard focus.
+7. Delivery Date Picker in the Popover layout, opened from a button and moved with the keyboard.
+8. Wishlist button presets (Heart, Outline, Text) showing the saved state.
+9. Wishlist block listing saved products, each with its own Remove button.
+10. Block settings in the editor: preset, size and options for each block.
 
 == Changelog ==
 

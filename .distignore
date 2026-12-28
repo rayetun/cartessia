@@ -8,7 +8,6 @@
 /.wordpress-org
 /.playground
 /node_modules
-/.gitattributes
 /.gitignore
 /.distignore
 /.editorconfig
