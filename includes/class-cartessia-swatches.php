@@ -48,6 +48,9 @@ final class Cartessia_Swatches {
 	 * Constructor — wire the single-product hook.
 	 */
 	private function __construct() {
+		if ( self::shop_swatches_enabled() ) {
+			add_action( 'woocommerce_after_shop_loop_item_title', array( $this, 'render_on_card' ), 15 );
+		}
 		if ( self::auto_enhance_enabled() ) {
 			add_action( 'woocommerce_before_add_to_cart_form', array( $this, 'render_on_product' ) );
 			add_filter( 'render_block_data', array( $this, 'enter_options_block' ) );
@@ -158,6 +161,97 @@ final class Cartessia_Swatches {
 	}
 
 	/**
+	 * Whether swatches show on product cards in classic shop loops.
+	 *
+	 * Off until the store owner turns it on (WooCommerce → Cartessia). Block
+	 * themes add the Swatches block to their Product Template instead.
+	 *
+	 * @return bool
+	 */
+	public static function shop_swatches_enabled() {
+		$settings = get_option( 'cartessia_settings', array() );
+		$enabled  = is_array( $settings ) && ! empty( $settings['shop_swatches'] );
+		/**
+		 * Filter whether Cartessia adds swatches to product cards in classic shop loops.
+		 *
+		 * @param bool $enabled The saved setting.
+		 */
+		return (bool) apply_filters( 'cartessia_shop_swatches', $enabled );
+	}
+
+	/**
+	 * Render card swatches under a product's title in a classic shop loop.
+	 *
+	 * @return void
+	 */
+	public function render_on_card() {
+		global $product;
+		if ( ! $product instanceof WC_Product || ! $product->is_type( 'variable' ) ) {
+			return;
+		}
+		self::enqueue_assets();
+		self::render_markup(
+			$product,
+			array(
+				'card'       => true,
+				'preset'     => 'rounded',
+				'size'       => 'small',
+				'showLabels' => false,
+			)
+		);
+	}
+
+	/**
+	 * The one attribute a product card shows: the one asked for, else the first
+	 * with colours or images, else the first.
+	 *
+	 * @param array  $groups    Swatch groups from Cartessia_Data::get_swatch_attributes().
+	 * @param string $attribute Wanted attribute, e.g. "pa_color" ('' = choose).
+	 * @return array One group, or none.
+	 */
+	public static function card_group( $groups, $attribute = '' ) {
+		$attribute = sanitize_title( $attribute );
+		if ( '' !== $attribute ) {
+			foreach ( $groups as $group ) {
+				if ( 'attribute_' . $attribute === $group['name'] || $attribute === $group['name'] ) {
+					return array( $group );
+				}
+			}
+		}
+		foreach ( $groups as $group ) {
+			foreach ( $group['terms'] as $term ) {
+				if ( '' !== $term['color'] || '' !== $term['image'] ) {
+					return array( $group );
+				}
+			}
+		}
+		return $groups ? array( $groups[0] ) : array();
+	}
+
+	/**
+	 * Card image for each value of an attribute: the first variation with that
+	 * value and its own image.
+	 *
+	 * @param WC_Product $product Variable product.
+	 * @param string     $name    Attribute field name, e.g. "attribute_pa_color".
+	 * @return array<string,array{src:string,srcset:string}>
+	 */
+	public static function card_images( $product, $name ) {
+		$images = array();
+		foreach ( $product->get_available_variations() as $variation ) {
+			$value = isset( $variation['attributes'][ $name ] ) ? (string) $variation['attributes'][ $name ] : '';
+			if ( '' === $value || isset( $images[ $value ] ) || empty( $variation['image']['thumb_src'] ) ) {
+				continue;
+			}
+			$images[ $value ] = array(
+				'src'    => esc_url_raw( $variation['image']['thumb_src'] ),
+				'srcset' => isset( $variation['image']['srcset'] ) && is_string( $variation['image']['srcset'] ) ? $variation['image']['srcset'] : '',
+			);
+		}
+		return $images;
+	}
+
+	/**
 	 * Whether a product has any swatch attributes to render.
 	 *
 	 * @param WC_Product $product The product.
@@ -178,7 +272,9 @@ final class Cartessia_Swatches {
 	 * no swatch attributes.
 	 *
 	 * @param WC_Product $product The variable product.
-	 * @param array      $args    { preset, size, showLabels, extra_class }.
+	 * @param array      $args    { preset, size, showLabels, extra_class, card, attribute }.
+	 *                            card: render for a product card in a shop grid (one
+	 *                            attribute; choosing swaps the card image and links).
 	 * @return void
 	 */
 	public static function render_markup( $product, $args = array() ) {
@@ -196,8 +292,17 @@ final class Cartessia_Swatches {
 		$show_labels = ! isset( $args['showLabels'] ) || (bool) $args['showLabels'];
 		$extra_class = isset( $args['extra_class'] ) ? sanitize_html_class( $args['extra_class'] ) : '';
 		$uid         = wp_unique_id( 'cartessia-swatches-' );
+		$card        = ! empty( $args['card'] );
+		$card_images = array();
+		if ( $card ) {
+			$groups = self::card_group( $groups, isset( $args['attribute'] ) ? (string) $args['attribute'] : '' );
+			if ( empty( $groups ) ) {
+				return;
+			}
+			$card_images = self::card_images( $product, $groups[0]['name'] );
+		}
 
-		$classes = 'cartessia-swatches is-preset-' . $preset . ' is-size-' . $size;
+		$classes = 'cartessia-swatches is-preset-' . $preset . ' is-size-' . $size . ( $card ? ' is-card' : '' );
 		if ( '' !== $extra_class ) {
 			$classes .= ' ' . $extra_class;
 		}
@@ -208,13 +313,27 @@ final class Cartessia_Swatches {
 			data-wp-init="callbacks.initSwatches"
 			data-cartessia-product="<?php echo esc_attr( (string) $product->get_id() ); ?>"
 			data-wp-context="<?php echo esc_attr( wp_json_encode( array( 'productId' => $product->get_id(), 'announcement' => '' ) ) ); ?>"
+			<?php if ( $card ) : ?>
+				data-cartessia-card="1"
+				data-cartessia-link="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>"
+				data-cartessia-images="<?php echo esc_attr( (string) wp_json_encode( $card_images ) ); ?>"
+			<?php endif; ?>
 		>
 			<?php foreach ( $groups as $index => $group ) : ?>
 				<?php $label_id = $uid . '-label-' . $index; ?>
 				<div class="cartessia-swatch-group">
-					<span class="cartessia-swatch-group__label" id="<?php echo esc_attr( $label_id ); ?>">
-						<?php echo esc_html( $group['label'] ); ?>
-					</span>
+					<?php if ( $card ) : ?>
+						<span class="cartessia-swatch-group__label screen-reader-text" id="<?php echo esc_attr( $label_id ); ?>">
+							<?php
+							/* translators: 1: attribute name such as "Color", 2: product name. */
+							echo esc_html( sprintf( __( '%1$s for %2$s', 'cartessia' ), $group['label'], $product->get_name() ) );
+							?>
+						</span>
+					<?php else : ?>
+						<span class="cartessia-swatch-group__label" id="<?php echo esc_attr( $label_id ); ?>">
+							<?php echo esc_html( $group['label'] ); ?>
+						</span>
+					<?php endif; ?>
 					<div
 						class="cartessia-swatch-group__options"
 						role="radiogroup"

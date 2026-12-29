@@ -1,0 +1,76 @@
+/**
+ * Wishlist Link — front-end + shared styles.
+ *
+ * Accessibility: a 44px minimum target, a visible focus ring, and the count
+ * badge sized in em so it scales with text zoom. The badge is decorative; the
+ * count is also in the link's name.
+ */
+
+.cartessia-wll {
+	display: inline-flex;
+	align-items: center;
+}
+
+.cartessia-wll__link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	min-width: 44px;
+	min-height: 44px;
+	justify-content: center;
+	color: inherit;
+	text-decoration: none;
+	line-height: 1;
+
+	&:hover .cartessia-wll__label {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 2px;
+		border-radius: 6px;
+	}
+
+	&[aria-current="page"] .cartessia-wll__icon svg {
+		fill: currentColor;
+	}
+}
+
+.cartessia-wll__icon {
+	display: inline-flex;
+
+	svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linejoin: round;
+	}
+}
+
+.cartessia-wll__count {
+	min-width: 1.5em;
+	padding: 0.2em 0.4em;
+	border-radius: 999px;
+	background: currentColor;
+	font-size: 0.75em;
+	font-weight: 700;
+	text-align: center;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+/* Text on the badge uses the page background so it contrasts with the fill. */
+.cartessia-wll__count {
+	color: var(--wp--preset--color--base, #fff);
+	-webkit-text-fill-color: var(--wp--preset--color--base, #fff);
+}
+
+.is-preset-icon-count .cartessia-wll__count {
+	position: absolute;
+	top: 0;
+	right: -0.2em;
+}

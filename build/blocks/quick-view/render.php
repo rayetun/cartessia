@@ -123,6 +123,10 @@ $cartessia_wrapper = get_block_wrapper_attributes( $cartessia_wrapper_args );
 						<?php Cartessia_Swatches::render_markup( $cartessia_product ); ?>
 					<?php endif; ?>
 
+					<?php if ( ! empty( $attributes['showQuantity'] ) ) : ?>
+						<?php Cartessia_Quantity::render( $cartessia_product, $cartessia_uid ); ?>
+					<?php endif; ?>
+
 					<div class="cartessia-qv__actions">
 						<button
 							type="button"

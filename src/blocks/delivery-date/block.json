@@ -38,6 +38,10 @@
 		"buttonText": {
 			"type": "string",
 			"default": ""
+		},
+		"showQuantity": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

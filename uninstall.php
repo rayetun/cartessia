@@ -26,6 +26,5 @@ foreach ( $cartessia_options as $cartessia_option ) {
 // need no server-side cleanup).
 delete_metadata( 'user', 0, 'cartessia_wishlist', '', true );
 
-// Note: v1.0.0 stores no transients, so there is nothing further to clear.
-// When Live Activity (v1.1.0) introduces cached aggregates, its transients are
-// removed here with delete_transient() by their known keys.
+// The Wishlist Link block remembers which page holds the wishlist.
+delete_transient( 'cartessia_wishlist_page' );

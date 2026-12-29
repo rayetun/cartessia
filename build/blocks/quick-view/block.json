@@ -31,6 +31,10 @@
       "type": "string",
       "default": ""
     },
+    "showQuantity": {
+      "type": "boolean",
+      "default": false
+    },
     "imageSize": {
       "type": "string",
       "default": "woocommerce_single"

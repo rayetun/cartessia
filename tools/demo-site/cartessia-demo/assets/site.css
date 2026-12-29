@@ -1545,7 +1545,8 @@ body.cd-site footer.wp-block-template-part {
 
 .cd-footer__links {
 	display: grid;
-	grid-template-columns: repeat(2, max-content);
+	/* Two columns while they fit; one when the footer narrows. */
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), max-content));
 	gap: 0.6rem 2rem;
 	align-content: start;
 	margin: 0;
@@ -1633,5 +1634,61 @@ body.cd-site footer.wp-block-template-part {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
+	}
+}
+
+/* ---- 1.1.0: header wishlist link, shop grid, bouquet page ---- */
+.cd-header__actions .cd-wishlist-link {
+	color: var(--cd-ink);
+}
+
+.cd-shop {
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+body.cd-site .cd-shop__intro {
+	max-width: 60ch;
+	margin-block: 0.75rem 2rem !important;
+	color: var(--cd-ink-soft);
+}
+
+.cd-shop .wc-block-product {
+	box-sizing: border-box;
+	padding: 1rem;
+	background: var(--cd-paper);
+	border: 1px solid var(--cd-line);
+	border-radius: 12px;
+}
+
+body.cd-site .cd-shop .cd-card__title {
+	margin-block: 0.75rem 0.25rem !important;
+	font-size: 1.25rem;
+}
+
+.cd-pdp-wrap {
+	padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.cd-pdp {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.cd-pdp__media img {
+	width: 100%;
+	height: auto;
+	border-radius: 16px;
+	background: var(--cd-paper);
+}
+
+body.cd-site .cd-pdp__summary > * + * {
+	margin-block-start: 1.25rem !important;
+}
+
+@media (max-width: 860px) {
+	.cd-pdp {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

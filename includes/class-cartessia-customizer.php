@@ -74,7 +74,7 @@ final class Cartessia_Customizer {
 		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 		$product    = $product_id ? wc_get_product( $product_id ) : null;
 
-		if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || $product->is_type( 'variable' ) ) {
+		if ( ! $product instanceof WC_Product || ! $product->is_purchasable() ) {
 			wp_send_json_error( array( 'message' => __( 'This product cannot be personalised here.', 'cartessia' ) ), 400 );
 		}
 
@@ -91,6 +91,13 @@ final class Cartessia_Customizer {
 		if ( ! is_array( $config ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid customization.', 'cartessia' ) ), 400 );
 		}
+
+		// A variable product needs the variation chosen in the product's form.
+		$variation = Cartessia_Data::variation_from_request( $product );
+		if ( is_wp_error( $variation ) ) {
+			wp_send_json_error( array( 'message' => $variation->get_error_message() ), 400 );
+		}
+		list( $variation_id, $variation_attributes, $priced ) = $variation;
 
 		$text         = isset( $_POST['text'] ) ? sanitize_text_field( wp_unslash( $_POST['text'] ) ) : '';
 		$max_length   = isset( $config['textMaxLength'] ) ? absint( $config['textMaxLength'] ) : 0;
@@ -118,11 +125,21 @@ final class Cartessia_Customizer {
 		$cart_item_data = array();
 		if ( ! empty( $custom ) ) {
 			$custom['addon']                 = $addon;
-			$custom['base']                  = (float) $product->get_price();
+			$custom['base']                  = (float) $priced->get_price();
 			$cart_item_data['cartessia_custom'] = $custom;
 		}
 
-		$added = WC()->cart->add_to_cart( $product_id, 1, 0, array(), $cart_item_data );
+		// With a Delivery Date Picker for the same product on the page, the
+		// date comes along so both end up on one cart line.
+		if ( isset( $_POST['delivery_rules'] ) ) {
+			$delivery = Cartessia_Delivery::cart_data_from_request( 'delivery_' );
+			if ( is_wp_error( $delivery ) ) {
+				wp_send_json_error( array( 'message' => $delivery->get_error_message() ), 400 );
+			}
+			$cart_item_data = array_merge( $cart_item_data, $delivery );
+		}
+
+		$added = WC()->cart->add_to_cart( $product_id, Cartessia_Quantity::from_request( $priced ), $variation_id, $variation_attributes, $cart_item_data );
 
 		if ( $added ) {
 			wp_send_json_success(
@@ -132,7 +149,7 @@ final class Cartessia_Customizer {
 			);
 		}
 
-		wp_send_json_error( array( 'message' => __( 'Sorry, this could not be added to your cart.', 'cartessia' ) ), 400 );
+		wp_send_json_error( array( 'message' => Cartessia_Delivery::cart_error_message() ), 400 );
 	}
 
 	/**

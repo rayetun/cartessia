@@ -9,6 +9,7 @@
 
 import { store, getElement, getConfig } from '@wordpress/interactivity';
 import { registerSwatchActions } from '../../shared/swatches-interactivity';
+import { registerQuantityActions, readQuantity } from '../../shared/quantity';
 import {
 	storeApiFetch,
 	errorMessage,
@@ -16,6 +17,7 @@ import {
 } from '../../shared/requests';
 
 registerSwatchActions();
+registerQuantityActions();
 
 /**
  * Read the chosen variation (and selected attributes) from an open dialog.
@@ -103,6 +105,7 @@ const { state } = store( 'cartessia', {
 				10
 			);
 
+			const quantity = readQuantity( dialog );
 			let body;
 
 			if ( 'variable' === type ) {
@@ -117,14 +120,14 @@ const { state } = store( 'cartessia', {
 				}
 				body = {
 					id: variation.id,
-					quantity: 1,
+					quantity,
 					variation: Object.keys( selected ).map( ( attr ) => ( {
 						attribute: attr,
 						value: selected[ attr ],
 					} ) ),
 				};
 			} else {
-				body = { id: productId, quantity: 1 };
+				body = { id: productId, quantity };
 			}
 
 			try {

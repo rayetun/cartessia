@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $cartessia_product = Cartessia_Data::resolve_product( $attributes, $block );
 
-if ( ! $cartessia_product instanceof WC_Product || ! $cartessia_product->is_purchasable() || $cartessia_product->is_type( 'variable' ) ) {
+if ( ! $cartessia_product instanceof WC_Product || ! $cartessia_product->is_purchasable() ) {
 	return '';
 }
 
@@ -78,6 +78,10 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 	data-cartessia-uid="<?php echo esc_attr( $cartessia_uid ); ?>"
 	data-cartessia-preset="<?php echo esc_attr( $cartessia_preset ); ?>"
 	data-cartessia-product="<?php echo esc_attr( (string) $cartessia_product->get_id() ); ?>"
+	data-cartessia-type="<?php echo esc_attr( $cartessia_product->get_type() ); ?>"
+	<?php if ( $cartessia_product->is_type( 'variable' ) ) : ?>
+		data-cartessia-variations="<?php echo esc_attr( (string) wp_json_encode( Cartessia_Data::get_variations_map( $cartessia_product ) ) ); ?>"
+	<?php endif; ?>
 	data-cartessia-rules="<?php echo esc_attr( $cartessia_rules_json ); ?>"
 	data-cartessia-sig="<?php echo esc_attr( $cartessia_signature ); ?>"
 	data-cartessia-min="<?php echo esc_attr( $cartessia_min_date ); ?>"
@@ -114,6 +118,10 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 	<div class="cartessia-dp__calendar" id="<?php echo esc_attr( $cartessia_cal_id ); ?>" hidden></div>
 
 	<p class="cartessia-dp__chosen" role="status" aria-live="polite"></p>
+
+	<?php if ( ! empty( $attributes['showQuantity'] ) ) : ?>
+		<?php Cartessia_Quantity::render( $cartessia_product, $cartessia_uid ); ?>
+	<?php endif; ?>
 
 	<div class="cartessia-dp__actions">
 		<button type="button" class="cartessia-dp__add wp-element-button" data-wp-on--click="actions.deliveryAddToCart">

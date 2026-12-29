@@ -108,6 +108,49 @@ final class Cartessia_Delivery {
 	}
 
 	/**
+	 * Read the signed rules and chosen date from a request and build the cart
+	 * item data for them.
+	 *
+	 * Used by this block's own handler and by the Customizer when the two are on
+	 * one product page; the Customizer sends the fields with a "delivery_"
+	 * prefix, as it has a signature of its own. Called from AJAX handlers that
+	 * have already verified their nonce.
+	 *
+	 * @param string $prefix Field name prefix: '' or 'delivery_'.
+	 * @return array|WP_Error Cart item data, or why it was refused.
+	 */
+	public static function cart_data_from_request( $prefix = '' ) {
+		$prefix = 'delivery_' === $prefix ? 'delivery_' : '';
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the calling handler verified its nonce.
+		$rules_json = isset( $_POST[ $prefix . 'rules' ] ) ? sanitize_text_field( wp_unslash( $_POST[ $prefix . 'rules' ] ) ) : '';
+		$signature  = isset( $_POST[ $prefix . 'sig' ] ) ? sanitize_text_field( wp_unslash( $_POST[ $prefix . 'sig' ] ) ) : '';
+		$date       = isset( $_POST[ $prefix . 'date' ] ) ? sanitize_text_field( wp_unslash( $_POST[ $prefix . 'date' ] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( '' === $rules_json || ! hash_equals( self::sign_rules( $rules_json ), $signature ) ) {
+			return new WP_Error( 'cartessia_delivery_config', __( 'Invalid delivery configuration.', 'cartessia' ) );
+		}
+		$rules = json_decode( $rules_json, true );
+		if ( ! is_array( $rules ) ) {
+			return new WP_Error( 'cartessia_delivery_config', __( 'Invalid delivery configuration.', 'cartessia' ) );
+		}
+
+		$picked = self::validate_date( $date, $rules );
+		if ( ! $picked ) {
+			return new WP_Error( 'cartessia_delivery_date', __( 'Please choose an available delivery date.', 'cartessia' ) );
+		}
+
+		$label = isset( $rules['fieldLabel'] ) ? sanitize_text_field( $rules['fieldLabel'] ) : __( 'Delivery date', 'cartessia' );
+		return array(
+			self::CART_KEY => array(
+				'date'    => $picked->format( 'Y-m-d' ),
+				'label'   => $label,
+				'display' => date_i18n( (string) get_option( 'date_format' ), $picked->getTimestamp() ),
+			),
+		);
+	}
+
+	/**
 	 * AJAX: add a product to the cart with a chosen delivery date.
 	 *
 	 * @return void
@@ -118,46 +161,48 @@ final class Cartessia_Delivery {
 		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 		$product    = $product_id ? wc_get_product( $product_id ) : null;
 
-		if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || $product->is_type( 'variable' ) ) {
+		if ( ! $product instanceof WC_Product || ! $product->is_purchasable() ) {
 			wp_send_json_error( array( 'message' => __( 'This product cannot be added here.', 'cartessia' ) ), 400 );
 		}
 
-		$rules_json = isset( $_POST['rules'] ) ? sanitize_text_field( wp_unslash( $_POST['rules'] ) ) : '';
-		$signature  = isset( $_POST['sig'] ) ? sanitize_text_field( wp_unslash( $_POST['sig'] ) ) : '';
-		if ( '' === $rules_json || ! hash_equals( self::sign_rules( $rules_json ), $signature ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid delivery configuration.', 'cartessia' ) ), 400 );
+		$variation = Cartessia_Data::variation_from_request( $product );
+		if ( is_wp_error( $variation ) ) {
+			wp_send_json_error( array( 'message' => $variation->get_error_message() ), 400 );
+		}
+		list( $variation_id, $variation_attributes, $priced ) = $variation;
+
+		$cart_item_data = self::cart_data_from_request();
+		if ( is_wp_error( $cart_item_data ) ) {
+			wp_send_json_error( array( 'message' => $cart_item_data->get_error_message() ), 400 );
 		}
 
-		$rules = json_decode( $rules_json, true );
-		if ( ! is_array( $rules ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid delivery configuration.', 'cartessia' ) ), 400 );
-		}
-
-		$date   = isset( $_POST['date'] ) ? sanitize_text_field( wp_unslash( $_POST['date'] ) ) : '';
-		$picked = self::validate_date( $date, $rules );
-
-		if ( ! $picked ) {
-			wp_send_json_error( array( 'message' => __( 'Please choose an available delivery date.', 'cartessia' ) ), 400 );
-		}
-
-		$label   = isset( $rules['fieldLabel'] ) ? sanitize_text_field( $rules['fieldLabel'] ) : __( 'Delivery date', 'cartessia' );
-		$display = date_i18n( (string) get_option( 'date_format' ), $picked->getTimestamp() );
-
-		$cart_item_data = array(
-			self::CART_KEY => array(
-				'date'    => $picked->format( 'Y-m-d' ),
-				'label'   => $label,
-				'display' => $display,
-			),
-		);
-
-		$added = WC()->cart->add_to_cart( $product_id, 1, 0, array(), $cart_item_data );
+		$added = WC()->cart->add_to_cart( $product_id, Cartessia_Quantity::from_request( $priced ), $variation_id, $variation_attributes, $cart_item_data );
 
 		if ( $added ) {
 			wp_send_json_success( array( 'message' => __( 'Added to cart.', 'cartessia' ) ) );
 		}
 
-		wp_send_json_error( array( 'message' => __( 'Sorry, this could not be added to your cart.', 'cartessia' ) ), 400 );
+		wp_send_json_error( array( 'message' => self::cart_error_message() ), 400 );
+	}
+
+	/**
+	 * WooCommerce's own reason for a failed add (out of stock, limit reached), or
+	 * a general message. Clears the notice so it is not shown again on the next
+	 * page.
+	 *
+	 * @return string
+	 */
+	public static function cart_error_message() {
+		$message = '';
+		if ( function_exists( 'wc_get_notices' ) ) {
+			$errors = wc_get_notices( 'error' );
+			if ( ! empty( $errors ) ) {
+				$last    = end( $errors );
+				$message = wp_strip_all_tags( is_array( $last ) ? $last['notice'] : (string) $last );
+			}
+			wc_clear_notices();
+		}
+		return '' !== $message ? $message : __( 'Sorry, this could not be added to your cart.', 'cartessia' );
 	}
 
 	/**

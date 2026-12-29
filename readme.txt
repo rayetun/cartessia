@@ -5,7 +5,7 @@ Tags:              variation swatches, quick view, wishlist, woocommerce, access
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.1
+Stable tag:        1.1.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,11 +25,13 @@ Cartessia is built the modern WordPress way — the **Interactivity API**, **Blo
 
 = 🧱 The Blocks =
 
-* 🎨 **Variation Swatches** — turn WooCommerce variation dropdowns into **colour, image, and button swatches**. A real radio-group (arrow-key navigable, selection announced), never colour alone — every swatch keeps an accessible name. It drives WooCommerce's own variation form, so add-to-cart, price, and stock stay correct, and a **no-JS fallback** keeps the native dropdowns working.
+* 🎨 **Variation Swatches** — turn WooCommerce variation dropdowns into **colour, image, and button swatches**. A real radio-group (arrow-key navigable, selection announced), never colour alone — every swatch keeps an accessible name. It drives WooCommerce's own variation form, so add-to-cart, price, and stock stay correct, and a **no-JS fallback** keeps the native dropdowns working. In a shop grid, each product card can show its colours, and choosing one shows that variation's photo.
 * 🪟 **Quick View** — open product details in an **accessible modal** without leaving the page. Built on the native `<dialog>` element: focus moved in and **returned** to the trigger, Escape always closes, background made inert — no focus-trap hacks. Swatches work inside the modal and add-to-cart goes through the WooCommerce **Store API**. Three presets: **Centered, Side, Compact**.
 * 🧰 **Live Product Customizer** — let customers **personalise a product** with a custom-text field and priced add-on options, with the **live total announced to screen readers**. Prices are **server-authoritative** (HMAC-signed), so the browser can't tamper with them, and the customer's choices carry through to the **cart, checkout, and the order** (and its emails).
 * 📅 **Accessible Delivery Date Picker** — let customers choose a **delivery date** on the product page. A real **ARIA grid calendar** with full keyboard support, disabled dates announced, and locale-aware month and weekday names plus your site's start-of-week — with a native `<input type="date">` fallback. Your rules (**minimum lead time, booking window, disabled weekdays**) are enforced **on the server**, and the chosen date is saved to the cart and the order. Three presets: **Popover, Inline, Compact**.
-* 💗 **Wishlist** — a **save-for-later** toggle for any product. It uses `aria-pressed` and changes its name to "Remove …" when saved (**never colour alone**). **Guests** are saved in their browser; **logged-in customers** are saved to their account and follow them across devices. A companion **Wishlist** display block lists saved products with a remove button on each. Three presets: **Heart, Outline, Text**.
+* 💗 **Wishlist** — a **save-for-later** toggle for any product. It uses `aria-pressed` and changes its name to "Remove …" when saved (**never colour alone**). **Guests** are saved in their browser; **logged-in customers** are saved to their account and follow them across devices. A companion **Wishlist** display block lists saved products with a remove button on each, and a **Wishlist Link** for your header shows how many items are saved. Three presets: **Heart, Outline, Text**.
+
+Quick View, the Customizer and the Delivery Date Picker can show an accessible **quantity selector**, and with the Customizer and the Delivery Date Picker on one product page, one Add to cart button sends both, as one cart line.
 
 Every block on a page shares one Interactivity API store, so selecting a swatch or saving to the wishlist updates everywhere live, without a reload.
 
@@ -84,7 +86,15 @@ Swatches read from the **attribute term**, not the product. Go to **Products →
 
 = 🧩 Which products does each block work with? =
 
-Variation Swatches and Quick View are for **variable products** (they use your global product attributes). The Live Product Customizer and Delivery Date Picker are for **simple products**. The Wishlist works with any product.
+Variation Swatches and Quick View are for **variable products** (they use your global product attributes). The Live Product Customizer and Delivery Date Picker work with **simple and variable products**: on a variable product, shoppers choose the variation in the product's own form (or Cartessia's swatches) first, and the Customizer's total follows the chosen variation's price. The Wishlist works with any product.
+
+= 🛍️ Can swatches show on my shop page? =
+
+Yes. With a block theme, add the **Variation Swatches** block to the Product Template of a Product Collection (shop, category or related products). With a classic theme, turn on **WooCommerce → Cartessia → Swatches on product cards**. Each card shows one attribute (its colours or images first), choosing a swatch shows that variation's photo, and the card's link opens the product with that option already chosen.
+
+= 📅 Can a shopper add a customization and a delivery date together? =
+
+Yes. Put the Live Product Customizer and the Delivery Date Picker on the same product page. The Delivery Date Picker hides its own button, and the Customizer's Add to cart asks for a date first and sends both, so the cart has one line with the engraving, options and delivery date.
 
 = 🔒 Can a customer fake the price of a custom option or bypass a delivery rule? =
 
@@ -133,6 +143,14 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/c
 
 == Changelog ==
 
+= 1.1.0 =
+* New: 🔢 **Quantity selector** for Quick View, the Live Product Customizer and the Delivery Date Picker (turn on "Show a quantity selector" in the block settings). A labelled number field with Decrease and Increase buttons; the new quantity is announced, and stock and purchase limits are checked on the server.
+* New: 🛍️ **Swatches on product cards.** The Variation Swatches block in a Product Collection shows one attribute per card, and choosing a swatch shows that variation's photo and opens the product with that option chosen. Classic themes can turn this on at WooCommerce → Cartessia.
+* New: 💗 **Wishlist Link** block for headers: a link to your wishlist page with a count of saved items, read with the link's name ("Wishlist (3 items)") and announced when it changes. Presets: icon with count, icon, text.
+* New: 🧰📅 The Live Product Customizer and the Delivery Date Picker work **together**: with both on one product page, one Add to cart button sends the customization and the date, and the cart has one line with both.
+* New: 🧰📅 The Customizer and the Delivery Date Picker work with **variable products**. Shoppers choose the variation first (focus moves there if they haven't), and the Customizer's total follows the chosen variation's price.
+* Tweak: 🛒 When WooCommerce refuses an add to cart from the Customizer or the Delivery Date Picker (for example, not enough stock), its own reason is announced.
+
 = 1.0.1 =
 * Fix: 📅 The delivery calendar now opens on the first month with a date you can pick. Before, late in a month it could open on a month with every date struck out.
 * Fix: 📅 The calendar's month buttons stop at the first and last month of your booking window, and say so to screen readers. Arrow keys and Page Up/Down stay inside the window too.
@@ -157,6 +175,9 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/c
 * Built on the WordPress Interactivity API, Block API v3, and server-side rendering. HPOS-safe (WooCommerce CRUD only), cache-friendly, RTL-ready, dark-mode and reduced-motion aware. No telemetry and no external services.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+New: a quantity selector, swatches on shop cards, a header Wishlist Link, and the Customizer and Delivery Date Picker working together and with variable products.
 
 = 1.0.1 =
 Delivery calendar fixes (opens on the first bookable month, stays inside your booking window), add to cart that keeps working on cached pages, and buttons that follow your theme's styles.

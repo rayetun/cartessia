@@ -53,13 +53,30 @@ let registered = false;
  */
 export function registerWishlist() {
 	if ( registered ) {
-		return;
+		return store( 'cartessia' ).state;
 	}
 	registered = true;
 
 	const { state } = store( 'cartessia', {
 		state: {
 			wishlist: [],
+			// True once the saved list has loaded (so its arrival is not
+			// mistaken for a change the shopper made).
+			wishlistReady: false,
+			get wishlistCount() {
+				return Array.isArray( state.wishlist ) ? state.wishlist.length : 0;
+			},
+			// "3 items", for the Wishlist Link's name and announcement.
+			get wishlistItemsText() {
+				const i18n = getConfig( 'cartessia' ).i18n || {};
+				const count = state.wishlistCount;
+				const template =
+					1 === count ? i18n.wishlistItemsOne : i18n.wishlistItemsMany;
+				return ( template || '%d' ).replace( '%d', String( count ) );
+			},
+			get wishlistCountName() {
+				return ' (' + state.wishlistItemsText + ')';
+			},
 			// Whether the current context's product is saved. Read by each
 			// toggle's aria-pressed binding, so all toggles update together.
 			get isInWishlist() {
@@ -109,7 +126,10 @@ export function registerWishlist() {
 					state.wishlist = d.data.ids.map( Number );
 				}
 			} )
-			.catch( () => {} );
+			.catch( () => {} )
+			.finally( () => {
+				state.wishlistReady = true;
+			} );
 	} else {
 		try {
 			const raw = localStorage.getItem( STORAGE_KEY );
@@ -120,6 +140,7 @@ export function registerWishlist() {
 				}
 			}
 		} catch ( e ) {}
+		state.wishlistReady = true;
 	}
 
 	return state;

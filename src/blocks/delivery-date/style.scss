@@ -7,6 +7,8 @@
  * disabled).
  */
 
+@use "../../shared/quantity";
+
 .cartessia-dp {
 	display: flex;
 	flex-direction: column;

@@ -6,6 +6,8 @@
  * value mirrored to a polite live region in the markup.
  */
 
+@use "../../shared/quantity";
+
 .cartessia-cz {
 	display: flex;
 	flex-direction: column;
@@ -24,6 +26,7 @@
 	}
 
 	.cartessia-cz__text {
+		box-sizing: border-box;
 		width: 100%;
 		min-height: 40px;
 		padding: 0.45rem 0.6rem;

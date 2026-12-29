@@ -43,7 +43,11 @@ function markChecked( radio ) {
  */
 function findNativeSelect( group ) {
 	const attrName = group.getAttribute( 'data-cartessia-attr' );
-	if ( ! attrName || group.closest( 'dialog' ) ) {
+	if (
+		! attrName ||
+		group.closest( 'dialog' ) ||
+		group.closest( '[data-cartessia-card]' )
+	) {
 		return null;
 	}
 	const selector = 'select[name="' + CSS.escape( attrName ) + '"]';
@@ -106,15 +110,82 @@ function announce( text ) {
 }
 
 /**
- * Select a swatch from user action: update state and drive the native select.
+ * On a product card: show the chosen variation's image and point the card's
+ * links at the product page with that option already chosen.
+ *
+ * @param {HTMLElement} root  The card swatches (carries data-cartessia-card).
+ * @param {HTMLElement} group The radiogroup.
+ * @param {HTMLElement} radio The chosen radio.
+ */
+function updateCard( root, group, radio ) {
+	const card =
+		root.closest(
+			'.wc-block-product, li.product, .wp-block-post, .product, li'
+		) || root.parentElement;
+	if ( ! card ) {
+		return;
+	}
+	const value = radio.getAttribute( 'data-cartessia-value' );
+	const attr = group.getAttribute( 'data-cartessia-attr' );
+
+	let images = {};
+	try {
+		images = JSON.parse( root.getAttribute( 'data-cartessia-images' ) || '{}' );
+	} catch ( e ) {
+		images = {};
+	}
+	const img = card.querySelector( 'img' );
+	if ( img ) {
+		if ( ! img.dataset.cartessiaSrc ) {
+			img.dataset.cartessiaSrc = img.getAttribute( 'src' ) || '';
+			img.dataset.cartessiaSrcset = img.getAttribute( 'srcset' ) || '';
+		}
+		const chosen = images[ value ];
+		img.setAttribute( 'src', chosen ? chosen.src : img.dataset.cartessiaSrc );
+		const srcset = chosen ? chosen.srcset : img.dataset.cartessiaSrcset;
+		if ( srcset ) {
+			img.setAttribute( 'srcset', srcset );
+		} else {
+			img.removeAttribute( 'srcset' );
+		}
+	}
+
+	const base = root.getAttribute( 'data-cartessia-link' );
+	if ( base && attr ) {
+		card.querySelectorAll( 'a[href]' ).forEach( ( link ) => {
+			let url;
+			try {
+				url = new URL( link.href, window.location.href );
+			} catch ( e ) {
+				return;
+			}
+			const target = new URL( base, window.location.href );
+			if ( url.origin + url.pathname !== target.origin + target.pathname ) {
+				return;
+			}
+			url.searchParams.set( attr, value );
+			link.href = url.toString();
+		} );
+	}
+}
+
+/**
+ * Select a swatch from user action: update state and drive the native select
+ * (or, on a product card, the card's image and links).
  *
  * @param {HTMLElement} radio The chosen role="radio" button.
  */
 function selectRadio( radio ) {
 	const group = markChecked( radio );
-	if ( group ) {
-		mirrorToNativeSelect( group, radio );
+	if ( ! group ) {
+		return;
 	}
+	const card = group.closest( '[data-cartessia-card]' );
+	if ( card ) {
+		updateCard( card, group, radio );
+		return;
+	}
+	mirrorToNativeSelect( group, radio );
 }
 
 /**

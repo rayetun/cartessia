@@ -53,6 +53,8 @@ final class Cartessia_Wishlist {
 	private function __construct() {
 		add_action( 'wp_ajax_cartessia_wishlist_get', array( $this, 'handle_get' ) );
 		add_action( 'wp_ajax_cartessia_wishlist_set', array( $this, 'handle_set' ) );
+		// A page gaining or losing the Wishlist display block changes the answer.
+		add_action( 'save_post_page', array( __CLASS__, 'forget_page' ) );
 	}
 
 	/**
@@ -91,6 +93,45 @@ final class Cartessia_Wishlist {
 		update_user_meta( get_current_user_id(), self::META_KEY, $ids );
 
 		wp_send_json_success( array( 'ids' => $ids ) );
+	}
+
+	/**
+	 * The wishlist page: the one chosen in the block, or else the first published
+	 * page that holds the Wishlist display block (looked up once a day).
+	 *
+	 * @param int $chosen Page ID set on the block (0 = find it).
+	 * @return int Page ID, or 0 when there is none.
+	 */
+	public static function page_id( $chosen ) {
+		if ( $chosen > 0 && 'publish' === get_post_status( $chosen ) ) {
+			return $chosen;
+		}
+		$found = get_transient( 'cartessia_wishlist_page' );
+		if ( false === $found ) {
+			$pages = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_status'    => 'publish',
+					's'              => 'wp:cartessia/wishlist-items',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'orderby'        => 'ID',
+					'order'          => 'ASC',
+				)
+			);
+			$found = $pages ? (int) $pages[0] : 0;
+			set_transient( 'cartessia_wishlist_page', $found, DAY_IN_SECONDS );
+		}
+		return 'publish' === get_post_status( (int) $found ) ? (int) $found : 0;
+	}
+
+	/**
+	 * Clear the remembered wishlist page.
+	 *
+	 * @return void
+	 */
+	public static function forget_page() {
+		delete_transient( 'cartessia_wishlist_page' );
 	}
 
 	/**

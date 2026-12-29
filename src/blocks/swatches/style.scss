@@ -121,3 +121,12 @@
 		transition: border-color 0.12s ease, box-shadow 0.12s ease;
 	}
 }
+
+/* On a product card: one compact row, no visible group label. */
+.cartessia-swatches.is-card {
+	margin-block: 0.5em;
+
+	.cartessia-swatch-group {
+		margin: 0;
+	}
+}

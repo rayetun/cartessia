@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $cartessia_product = Cartessia_Data::resolve_product( $attributes, $block );
 
-if ( ! $cartessia_product instanceof WC_Product || ! $cartessia_product->is_purchasable() || $cartessia_product->is_type( 'variable' ) ) {
+if ( ! $cartessia_product instanceof WC_Product || ! $cartessia_product->is_purchasable() ) {
 	return '';
 }
 
@@ -64,7 +64,19 @@ $cartessia_config = array(
 $cartessia_config_json = (string) wp_json_encode( $cartessia_config );
 $cartessia_signature   = Cartessia_Customizer::sign_config( $cartessia_config_json );
 
-$cartessia_base   = (float) $cartessia_product->get_price();
+// A variable product's base price is the chosen variation's, so the total
+// starts as the price range and follows the shopper's choice.
+$cartessia_is_variable = $cartessia_product->is_type( 'variable' );
+$cartessia_base        = $cartessia_is_variable ? 0.0 : (float) $cartessia_product->get_price();
+$cartessia_start_total = wc_price( $cartessia_base );
+if ( $cartessia_is_variable ) {
+	$cartessia_min         = (float) $cartessia_product->get_variation_price( 'min', true );
+	$cartessia_max         = (float) $cartessia_product->get_variation_price( 'max', true );
+	$cartessia_start_total = $cartessia_min === $cartessia_max
+		? wc_price( $cartessia_min )
+		/* translators: 1: lowest price, 2: highest price. */
+		: sprintf( __( '%1$s – %2$s', 'cartessia' ), wc_price( $cartessia_min ), wc_price( $cartessia_max ) );
+}
 $cartessia_uid    = wp_unique_id( 'cartessia-cz-' );
 $cartessia_text_id = $cartessia_uid . '-text';
 $cartessia_opts_id = $cartessia_uid . '-opts';
@@ -75,7 +87,9 @@ $cartessia_context = array(
 	'textActive' => false,
 	'optionPrice' => 0.0,
 	'optionIndex' => -1,
-	'totalText' => wp_strip_all_tags( wc_price( $cartessia_base ) ),
+	'hasBase'   => ! $cartessia_is_variable,
+	'rangeText' => html_entity_decode( wp_strip_all_tags( $cartessia_start_total ), ENT_QUOTES, 'UTF-8' ),
+	'totalText' => html_entity_decode( wp_strip_all_tags( $cartessia_start_total ), ENT_QUOTES, 'UTF-8' ),
 	'announce'  => '',
 );
 
@@ -92,6 +106,11 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 	data-cartessia-product="<?php echo esc_attr( (string) $cartessia_product->get_id() ); ?>"
 	data-cartessia-config="<?php echo esc_attr( $cartessia_config_json ); ?>"
 	data-cartessia-sig="<?php echo esc_attr( $cartessia_signature ); ?>"
+	data-cartessia-type="<?php echo esc_attr( $cartessia_product->get_type() ); ?>"
+	<?php if ( $cartessia_is_variable ) : ?>
+		data-cartessia-variations="<?php echo esc_attr( (string) wp_json_encode( Cartessia_Data::get_variations_map( $cartessia_product ) ) ); ?>"
+	<?php endif; ?>
+	data-wp-init="callbacks.initCustomizer"
 >
 	<?php if ( $cartessia_text_enabled ) : ?>
 		<div class="cartessia-cz__field">
@@ -165,8 +184,12 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 
 	<div class="cartessia-cz__total">
 		<span class="cartessia-cz__total-label"><?php esc_html_e( 'Total:', 'cartessia' ); ?></span>
-		<span class="cartessia-cz__total-value" data-wp-text="context.totalText"><?php echo wp_kses_post( wc_price( $cartessia_base ) ); ?></span>
+		<span class="cartessia-cz__total-value" data-wp-text="context.totalText"><?php echo wp_kses_post( $cartessia_start_total ); ?></span>
 	</div>
+
+	<?php if ( ! empty( $attributes['showQuantity'] ) ) : ?>
+		<?php Cartessia_Quantity::render( $cartessia_product, $cartessia_uid ); ?>
+	<?php endif; ?>
 
 	<div class="cartessia-cz__actions">
 		<button

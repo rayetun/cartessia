@@ -11,6 +11,14 @@
 
 import { store, getElement, getConfig } from '@wordpress/interactivity';
 import { ajaxPost, notifyCartChanged } from '../../shared/requests';
+import { registerQuantityActions, readQuantity } from '../../shared/quantity';
+import {
+	readChosenVariation,
+	variationFields,
+	focusFirstChoice,
+} from '../../shared/product-form';
+
+registerQuantityActions();
 
 const pad = ( n ) => String( n ).padStart( 2, '0' );
 const toISO = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }`;
@@ -546,6 +554,23 @@ store( 'cartessia', {
 			const { ref } = getElement();
 			// eslint-disable-next-line no-new
 			new CartessiaCalendar( ref );
+
+			// With a Product Customizer for the same product on the page, its
+			// Add to cart button sends this date too, so there is one button and
+			// one cart line. Hide this block's own button and quantity.
+			const productId = ref.getAttribute( 'data-cartessia-product' );
+			if (
+				document.querySelector(
+					`.cartessia-cz[data-cartessia-product="${ productId }"]`
+				)
+			) {
+				ref.classList.add( 'is-with-customizer' );
+				ref.querySelectorAll( '.cartessia-dp__actions, .cartessia-qty' ).forEach(
+					( node ) => {
+						node.hidden = true;
+					}
+				);
+			}
 		},
 	},
 	actions: {
@@ -567,6 +592,27 @@ store( 'cartessia', {
 			const native = wrapper.querySelector( '.cartessia-dp__native' );
 			const announce = wrapper.querySelector( '.cartessia-dp__announce' );
 			const date = native ? native.value : '';
+			const productId = wrapper.getAttribute( 'data-cartessia-product' );
+
+			let chosen = null;
+			if ( 'variable' === wrapper.getAttribute( 'data-cartessia-type' ) ) {
+				let variations = [];
+				try {
+					variations = JSON.parse(
+						wrapper.getAttribute( 'data-cartessia-variations' ) || '[]'
+					);
+				} catch ( e ) {
+					variations = [];
+				}
+				chosen = readChosenVariation( productId, variations );
+				if ( ! chosen.variation ) {
+					if ( announce ) {
+						announce.textContent = cfg.i18n.selectOptions;
+					}
+					focusFirstChoice( chosen.form, productId );
+					return;
+				}
+			}
 
 			if ( ! date ) {
 				if ( announce ) {
@@ -581,10 +627,12 @@ store( 'cartessia', {
 
 			try {
 				const data = await ajaxPost( 'cartessia_add_delivery', 'deliveryNonce', {
-					product_id: wrapper.getAttribute( 'data-cartessia-product' ),
+					...variationFields( chosen ),
+					product_id: productId,
 					rules: wrapper.getAttribute( 'data-cartessia-rules' ),
 					sig: wrapper.getAttribute( 'data-cartessia-sig' ),
 					date,
+					quantity: String( readQuantity( wrapper ) ),
 				} );
 				if ( data && data.success ) {
 					if ( announce ) {

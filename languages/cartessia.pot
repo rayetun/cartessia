@@ -2,21 +2,21 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cartessia — Accessible Product Blocks for WooCommerce 1.0.1\n"
+"Project-Id-Version: Cartessia — Accessible Product Blocks for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cartessia\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T04:18:05+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:50:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cartessia\n"
 
 #. Plugin Name of the plugin
 #: cartessia.php
-#: includes/class-cartessia-settings.php:87
+#: includes/class-cartessia-settings.php:129
 msgid "Cartessia — Accessible Product Blocks for WooCommerce"
 msgstr ""
 
@@ -36,55 +36,61 @@ msgid "Rayetun"
 msgstr ""
 
 #: build/blocks/customizer/render.php:36
-#: includes/class-cartessia-customizer.php:108
-#: includes/class-cartessia-customizer.php:178
-#: includes/class-cartessia-customizer.php:208
+#: includes/class-cartessia-customizer.php:115
+#: includes/class-cartessia-customizer.php:195
+#: includes/class-cartessia-customizer.php:225
 #: build/blocks/customizer/index.js:1
 msgid "Personalization"
 msgstr ""
 
 #: build/blocks/customizer/render.php:41
-#: includes/class-cartessia-customizer.php:115
-#: includes/class-cartessia-customizer.php:184
-#: includes/class-cartessia-customizer.php:212
+#: includes/class-cartessia-customizer.php:122
+#: includes/class-cartessia-customizer.php:201
+#: includes/class-cartessia-customizer.php:229
 #: build/blocks/customizer/index.js:1
 msgid "Options"
 msgstr ""
 
 #: build/blocks/customizer/render.php:43
 #: build/blocks/delivery-date/render.php:48
-#: build/blocks/quick-view/render.php:132
+#: build/blocks/quick-view/render.php:136
 #: build/blocks/customizer/index.js:1
 #: build/blocks/delivery-date/index.js:1
 msgid "Add to cart"
 msgstr ""
 
+#. translators: 1: lowest price, 2: highest price.
+#: build/blocks/customizer/render.php:78
+#, php-format
+msgid "%1$s – %2$s"
+msgstr ""
+
 #. translators: %s: formatted add-on price.
-#: build/blocks/customizer/render.php:104
-#: build/blocks/customizer/render.php:156
+#: build/blocks/customizer/render.php:123
+#: build/blocks/customizer/render.php:175
 #, php-format
 msgid "(+%s)"
 msgstr ""
 
-#: build/blocks/customizer/render.php:137
+#: build/blocks/customizer/render.php:156
 #: build/blocks/customizer/index.js:1
 msgid "None"
 msgstr ""
 
-#: build/blocks/customizer/render.php:167
+#: build/blocks/customizer/render.php:186
 msgid "Total:"
 msgstr ""
 
 #: build/blocks/delivery-date/render.php:42
 #: includes/class-cartessia-delivery.php:143
-#: includes/class-cartessia-delivery.php:176
-#: includes/class-cartessia-delivery.php:196
+#: includes/class-cartessia-delivery.php:221
+#: includes/class-cartessia-delivery.php:241
 #: build/blocks/delivery-date/index.js:1
 msgid "Delivery date"
 msgstr ""
 
-#: build/blocks/delivery-date/render.php:110
-#: includes/class-cartessia-store.php:165
+#: build/blocks/delivery-date/render.php:114
+#: includes/class-cartessia-store.php:173
 msgid "Choose a delivery date"
 msgstr ""
 
@@ -97,12 +103,17 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: build/blocks/quick-view/render.php:136
+#: build/blocks/quick-view/render.php:140
 msgid "View full details"
 msgstr ""
 
 #: build/blocks/wishlist-items/render.php:35
 msgid "Your wishlist is empty."
+msgstr ""
+
+#: build/blocks/wishlist-link/render.php:38
+#: build/blocks/wishlist-link/index.js:1
+msgid "Wishlist"
 msgstr ""
 
 #: build/blocks/wishlist/render.php:37
@@ -124,24 +135,20 @@ msgstr ""
 msgid "Invalid customization."
 msgstr ""
 
-#: includes/class-cartessia-customizer.php:130
-#: includes/class-cartessia-delivery.php:157
+#: includes/class-cartessia-customizer.php:147
+#: includes/class-cartessia-delivery.php:182
 #: includes/class-cartessia-store.php:156
 msgid "Added to cart."
 msgstr ""
 
-#: includes/class-cartessia-customizer.php:135
-#: includes/class-cartessia-delivery.php:160
-#: includes/class-cartessia-store.php:157
-msgid "Sorry, this could not be added to your cart."
+#: includes/class-cartessia-data.php:162
+#: includes/class-cartessia-data.php:181
+#: includes/class-cartessia-store.php:158
+msgid "Please choose an option first."
 msgstr ""
 
-#: includes/class-cartessia-delivery.php:122
-msgid "This product cannot be added here."
-msgstr ""
-
-#: includes/class-cartessia-delivery.php:128
-#: includes/class-cartessia-delivery.php:133
+#: includes/class-cartessia-delivery.php:131
+#: includes/class-cartessia-delivery.php:135
 msgid "Invalid delivery configuration."
 msgstr ""
 
@@ -149,22 +156,56 @@ msgstr ""
 msgid "Please choose an available delivery date."
 msgstr ""
 
-#: includes/class-cartessia-settings.php:58
-#: includes/class-cartessia-settings.php:59
+#: includes/class-cartessia-delivery.php:165
+msgid "This product cannot be added here."
+msgstr ""
+
+#: includes/class-cartessia-delivery.php:205
+#: includes/class-cartessia-store.php:157
+msgid "Sorry, this could not be added to your cart."
+msgstr ""
+
+#: includes/class-cartessia-quantity.php:66
+#: build/blocks/customizer/index.js:1
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-cartessia-quantity.php:69
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/class-cartessia-quantity.php:85
+msgid "Increase quantity"
+msgstr ""
+
+#: includes/class-cartessia-settings.php:100
+#: includes/class-cartessia-settings.php:101
 #: includes/class-cartessia.php:113
 msgid "Cartessia"
 msgstr ""
 
-#: includes/class-cartessia-settings.php:88
+#: includes/class-cartessia-settings.php:130
 msgid "Add Cartessia blocks — Variation Swatches, Quick View, Live Product Customizer, Delivery Date Picker, and Wishlist — from the block inserter on any product or shop template. Every block is keyboard and screen-reader accessible out of the box."
+msgstr ""
+
+#: includes/class-cartessia-settings.php:136
+msgid "Shop pages"
+msgstr ""
+
+#: includes/class-cartessia-settings.php:137
+msgid "Swatches on product cards"
+msgstr ""
+
+#: includes/class-cartessia-settings.php:139
+msgid "Show variation swatches on shop and category pages"
+msgstr ""
+
+#: includes/class-cartessia-settings.php:140
+msgid "For classic themes. Each product card shows its colour (or first) attribute, and choosing a swatch shows that variation’s image. With a block theme, add the Variation Swatches block to the Product Template instead."
 msgstr ""
 
 #: includes/class-cartessia-store.php:155
 msgid "Product loaded."
-msgstr ""
-
-#: includes/class-cartessia-store.php:158
-msgid "Please choose an option first."
 msgstr ""
 
 #. translators: %s: formatted total price.
@@ -173,63 +214,87 @@ msgstr ""
 msgid "Total: %s"
 msgstr ""
 
-#: includes/class-cartessia-store.php:161
+#. translators: %d: quantity.
+#: includes/class-cartessia-store.php:162
+#, php-format
+msgid "Quantity: %d"
+msgstr ""
+
+#: includes/class-cartessia-store.php:163
 msgid "Added to your wishlist."
 msgstr ""
 
-#: includes/class-cartessia-store.php:162
+#: includes/class-cartessia-store.php:164
 msgid "Removed from your wishlist."
 msgstr ""
 
+#. translators: %d: number of products in the wishlist (exactly 1).
+#: includes/class-cartessia-store.php:166
+#, php-format
+msgid "%d item"
+msgstr ""
+
+#. translators: %d: number of products in the wishlist.
+#: includes/class-cartessia-store.php:168
+#, php-format
+msgid "%d items"
+msgstr ""
+
+#. translators: %s: number of items, for example "3 items".
+#: includes/class-cartessia-store.php:170
+#, php-format
+msgid "Wishlist: %s"
+msgstr ""
+
 #. translators: %d: number of matching products.
-#: includes/class-cartessia-store.php:164
+#: includes/class-cartessia-store.php:172
 #, php-format
 msgid "%d products found."
 msgstr ""
 
-#: includes/class-cartessia-store.php:166
+#: includes/class-cartessia-store.php:174
 msgid "Previous month"
 msgstr ""
 
-#: includes/class-cartessia-store.php:167
+#: includes/class-cartessia-store.php:175
 msgid "Next month"
 msgstr ""
 
-#: includes/class-cartessia-store.php:168
+#: includes/class-cartessia-store.php:176
 msgid "This date is not available."
 msgstr ""
 
 #. translators: %s: name of the chosen swatch, e.g. "Blue".
-#: includes/class-cartessia-store.php:170
+#: includes/class-cartessia-store.php:178
 #, php-format
 msgid "%s, selected"
 msgstr ""
 
-#: includes/class-cartessia-store.php:171
+#: includes/class-cartessia-store.php:179
 msgid "No earlier delivery dates."
 msgstr ""
 
-#: includes/class-cartessia-store.php:172
+#: includes/class-cartessia-store.php:180
 msgid "No later delivery dates."
 msgstr ""
 
 #. translators: %s: formatted date.
-#: includes/class-cartessia-store.php:174
+#: includes/class-cartessia-store.php:182
 #, php-format
 msgid "Selected delivery date: %s"
 msgstr ""
 
-#: includes/class-cartessia-store.php:175
+#: includes/class-cartessia-store.php:183
 msgid "Please choose a delivery date first."
 msgstr ""
 
-#: includes/class-cartessia-store.php:176
+#: includes/class-cartessia-store.php:184
 #: build/blocks/customizer/index.js:1
 msgid "Remove"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/class-cartessia-store.php:178
+#: includes/class-cartessia-store.php:186
 #, php-format
 msgid "Remove %s from your wishlist"
 msgstr ""
@@ -270,12 +335,18 @@ msgstr ""
 msgid "Remove image"
 msgstr ""
 
-#: includes/class-cartessia-wishlist.php:67
-#: includes/class-cartessia-wishlist.php:82
+#. translators: 1: attribute name such as "Color", 2: product name.
+#: includes/class-cartessia-swatches.php:329
+#, php-format
+msgid "%1$s for %2$s"
+msgstr ""
+
+#: includes/class-cartessia-wishlist.php:69
+#: includes/class-cartessia-wishlist.php:84
 msgid "Not logged in."
 msgstr ""
 
-#: includes/class-cartessia.php:192
+#: includes/class-cartessia.php:193
 msgid "Cartessia needs WooCommerce to be active. Its blocks stay hidden until WooCommerce is enabled."
 msgstr ""
 
@@ -296,7 +367,8 @@ msgid "Product ID"
 msgstr ""
 
 #: build/blocks/customizer/index.js:1
-msgid "Leave 0 to use the current product. The customizer works with simple (non-variable) products."
+#: build/blocks/delivery-date/index.js:1
+msgid "Leave 0 to use the current product. On a variable product, shoppers choose the variation in the product form first."
 msgstr ""
 
 #: build/blocks/customizer/index.js:1
@@ -342,6 +414,7 @@ msgid "Group label"
 msgstr ""
 
 #: build/blocks/customizer/index.js:1
+#: build/blocks/wishlist-link/index.js:1
 msgid "Label"
 msgstr ""
 
@@ -351,6 +424,18 @@ msgstr ""
 
 #: build/blocks/customizer/index.js:1
 msgid "Add option"
+msgstr ""
+
+#: build/blocks/customizer/index.js:1
+#: build/blocks/delivery-date/index.js:1
+#: build/blocks/quick-view/index.js:1
+msgid "Show a quantity selector"
+msgstr ""
+
+#: build/blocks/customizer/index.js:1
+#: build/blocks/delivery-date/index.js:1
+#: build/blocks/quick-view/index.js:1
+msgid "Lets shoppers add more than one at a time. Hidden for products sold one per order."
 msgstr ""
 
 #: build/blocks/customizer/index.js:1
@@ -404,12 +489,9 @@ msgstr ""
 #: build/blocks/delivery-date/index.js:1
 #: build/blocks/quick-view/index.js:1
 #: build/blocks/swatches/index.js:1
+#: build/blocks/wishlist-link/index.js:1
 #: build/blocks/wishlist/index.js:1
 msgid "Preset"
-msgstr ""
-
-#: build/blocks/delivery-date/index.js:1
-msgid "Leave 0 to use the current product. Works with simple (non-variable) products."
 msgstr ""
 
 #: build/blocks/delivery-date/index.js:1
@@ -545,6 +627,15 @@ msgid "Leave 0 to use the current product (single product page or product loop).
 msgstr ""
 
 #: build/blocks/swatches/index.js:1
+msgid "Attribute on product cards"
+msgstr ""
+
+#: build/blocks/swatches/index.js:1
+msgid "In a product grid, each card shows one attribute and choosing a swatch shows that variation’s image. Enter its slug (for example pa_color), or leave empty to use the first attribute with colours or images."
+msgstr ""
+
+#: build/blocks/swatches/index.js:1
+#: build/blocks/wishlist-link/index.js:1
 #: build/blocks/wishlist/index.js:1
 msgid "Design"
 msgstr ""
@@ -571,6 +662,42 @@ msgstr ""
 
 #: build/blocks/wishlist-items/index.js:1
 msgid "Wishlist — the products a shopper has saved appear here on the front end."
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Heart and count"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Heart only"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Text and count"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Find the page with the Wishlist block"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "(no title)"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Link"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Wishlist page"
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "The page that shows the Wishlist block. Left on automatic, the link finds it for you."
+msgstr ""
+
+#: build/blocks/wishlist-link/index.js:1
+msgid "Shown with the Text preset; read by screen readers with every preset."
 msgstr ""
 
 #: build/blocks/wishlist/index.js:1
@@ -612,6 +739,7 @@ msgstr ""
 #: build/blocks/quick-view/block.json
 #: build/blocks/swatches/block.json
 #: build/blocks/wishlist-items/block.json
+#: build/blocks/wishlist-link/block.json
 #: build/blocks/wishlist/block.json
 msgctxt "block keyword"
 msgid "woocommerce"
@@ -738,6 +866,7 @@ msgid "Shows the products a shopper has saved to their wishlist, with a link and
 msgstr ""
 
 #: build/blocks/wishlist-items/block.json
+#: build/blocks/wishlist-link/block.json
 #: build/blocks/wishlist/block.json
 msgctxt "block keyword"
 msgid "wishlist"
@@ -749,6 +878,7 @@ msgid "saved"
 msgstr ""
 
 #: build/blocks/wishlist-items/block.json
+#: build/blocks/wishlist-link/block.json
 msgctxt "block keyword"
 msgid "favorites"
 msgstr ""
@@ -756,6 +886,26 @@ msgstr ""
 #: build/blocks/wishlist-items/block.json
 msgctxt "block keyword"
 msgid "favourites"
+msgstr ""
+
+#: build/blocks/wishlist-link/block.json
+msgctxt "block title"
+msgid "Wishlist Link"
+msgstr ""
+
+#: build/blocks/wishlist-link/block.json
+msgctxt "block description"
+msgid "A link to the wishlist page for your header, with a live count of saved products. The count is part of the link's name and is announced when it changes. Built to WCAG 2.2 AA."
+msgstr ""
+
+#: build/blocks/wishlist-link/block.json
+msgctxt "block keyword"
+msgid "header"
+msgstr ""
+
+#: build/blocks/wishlist-link/block.json
+msgctxt "block keyword"
+msgid "count"
 msgstr ""
 
 #: build/blocks/wishlist/block.json

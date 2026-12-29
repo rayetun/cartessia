@@ -28,6 +28,13 @@ if ( ! Cartessia_Swatches::has_swatches( $cartessia_product ) ) {
 	return '';
 }
 
+// Inside a product loop (Product Collection, related products) the swatches
+// are for a product card: one attribute, and choosing swaps the card's image.
+$cartessia_loop_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : 0;
+$cartessia_is_card = empty( $attributes['productId'] )
+	&& $cartessia_loop_id === $cartessia_product->get_id()
+	&& ! ( is_singular( 'product' ) && get_queried_object_id() === $cartessia_loop_id );
+
 $cartessia_wrapper = get_block_wrapper_attributes();
 ?>
 <div <?php echo wp_kses_data( $cartessia_wrapper ); ?>>
@@ -38,6 +45,8 @@ $cartessia_wrapper = get_block_wrapper_attributes();
 			'preset'     => isset( $attributes['preset'] ) ? $attributes['preset'] : 'rounded',
 			'size'       => isset( $attributes['size'] ) ? $attributes['size'] : 'medium',
 			'showLabels' => ! isset( $attributes['showLabels'] ) || (bool) $attributes['showLabels'],
+			'card'       => $cartessia_is_card,
+			'attribute'  => isset( $attributes['cardAttribute'] ) ? (string) $attributes['cardAttribute'] : '',
 		)
 	);
 	?>

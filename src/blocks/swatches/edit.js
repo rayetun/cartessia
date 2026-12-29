@@ -36,7 +36,7 @@ const SAMPLE = [
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { productId, preset, size, showLabels } = attributes;
+	const { productId, preset, size, showLabels, cardAttribute } = attributes;
 
 	const blockProps = useBlockProps( {
 		className: `cartessia-swatches is-preset-${ preset } is-size-${ size }`,
@@ -57,6 +57,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) =>
 							setAttributes( { productId: parseInt( value, 10 ) || 0 } )
 						}
+						__nextHasNoMarginBottom
+					/>
+					<TextControl
+						label={ __( 'Attribute on product cards', 'cartessia' ) }
+						help={ __(
+							'In a product grid, each card shows one attribute and choosing a swatch shows that variation’s image. Enter its slug (for example pa_color), or leave empty to use the first attribute with colours or images.',
+							'cartessia'
+						) }
+						value={ cardAttribute || '' }
+						onChange={ ( value ) => setAttributes( { cardAttribute: value } ) }
 						__nextHasNoMarginBottom
 					/>
 				</PanelBody>

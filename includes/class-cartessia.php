@@ -137,6 +137,7 @@ final class Cartessia {
 	private function includes() {
 		require_once CARTESSIA_DIR . 'includes/class-cartessia-data.php';
 		require_once CARTESSIA_DIR . 'includes/class-cartessia-store.php';
+		require_once CARTESSIA_DIR . 'includes/class-cartessia-quantity.php';
 		require_once CARTESSIA_DIR . 'includes/class-cartessia-swatches.php';
 		require_once CARTESSIA_DIR . 'includes/class-cartessia-customizer.php';
 		require_once CARTESSIA_DIR . 'includes/class-cartessia-delivery.php';

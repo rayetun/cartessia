@@ -124,10 +124,66 @@ final class Cartessia_Data {
 			$map[] = array(
 				'id'         => (int) $variation['variation_id'],
 				'attributes' => isset( $variation['attributes'] ) ? (array) $variation['attributes'] : array(),
+				// Price as the shop displays it (tax setting applied), for running totals.
+				'price'      => isset( $variation['display_price'] ) ? (float) $variation['display_price'] : 0.0,
 			);
 		}
 
 		return $map;
+	}
+
+	/**
+	 * Read and check the variation posted with an add-to-cart request.
+	 *
+	 * For a variable product the request must name one of its purchasable
+	 * variations; attributes the variation leaves open ("Any size") are taken
+	 * from the request and checked against the attribute's terms or values.
+	 * Called from AJAX handlers that have already verified their nonce.
+	 *
+	 * @param WC_Product $product Product the block is for.
+	 * @return array{0:int,1:array<string,string>,2:WC_Product}|WP_Error
+	 *   Variation ID (0 for simple products), attributes, and the product whose
+	 *   price and limits apply.
+	 */
+	public static function variation_from_request( $product ) {
+		if ( ! $product->is_type( 'variable' ) ) {
+			return array( 0, array(), $product );
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the calling handler verified its nonce.
+		$variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+		$posted       = ( isset( $_POST['attributes'] ) && is_array( $_POST['attributes'] ) )
+			? array_map( 'sanitize_title', wp_unslash( $_POST['attributes'] ) )
+			: array();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$variation = $variation_id ? wc_get_product( $variation_id ) : null;
+		if ( ! $variation instanceof WC_Product_Variation || $variation->get_parent_id() !== $product->get_id() || ! $variation->is_purchasable() || ! $variation->variation_is_visible() ) {
+			return new WP_Error( 'cartessia_choose_options', __( 'Please choose an option first.', 'cartessia' ) );
+		}
+
+		$attributes = array();
+		foreach ( $variation->get_variation_attributes() as $name => $value ) {
+			if ( '' !== $value ) {
+				$attributes[ $name ] = $value;
+				continue;
+			}
+			// An "Any …" attribute: the shopper's choice must be a real option.
+			$chosen   = isset( $posted[ $name ] ) ? $posted[ $name ] : '';
+			$taxonomy = substr( $name, strlen( 'attribute_' ) );
+			$allowed  = array();
+			foreach ( $product->get_variation_attributes() as $attr_name => $options ) {
+				if ( sanitize_title( $attr_name ) === $taxonomy || $attr_name === $taxonomy ) {
+					$allowed = array_map( 'sanitize_title', (array) $options );
+				}
+			}
+			if ( '' === $chosen || ! in_array( $chosen, $allowed, true ) ) {
+				return new WP_Error( 'cartessia_choose_options', __( 'Please choose an option first.', 'cartessia' ) );
+			}
+			$attributes[ $name ] = $chosen;
+		}
+
+		return array( $variation->get_id(), $attributes, $variation );
 	}
 
 	/**

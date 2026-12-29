@@ -41,6 +41,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		showViewLink,
 		accentColor,
 		closeColor,
+		showQuantity,
 	} = attributes;
 
 	const blockProps = useBlockProps( {
@@ -107,6 +108,13 @@ export default function Edit( { attributes, setAttributes } ) {
 						label={ __( 'Show “View full details” link', 'cartessia' ) }
 						checked={ showViewLink }
 						onChange={ ( value ) => setAttributes( { showViewLink: value } ) }
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __( 'Show a quantity selector', 'cartessia' ) }
+						help={ __( 'Lets shoppers add more than one at a time. Hidden for products sold one per order.', 'cartessia' ) }
+						checked={ !! showQuantity }
+						onChange={ ( value ) => setAttributes( { showQuantity: value } ) }
 						__nextHasNoMarginBottom
 					/>
 				</PanelBody>

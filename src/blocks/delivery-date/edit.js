@@ -12,6 +12,7 @@ import {
 	TextControl,
 	CheckboxControl,
 	SelectControl,
+	ToggleControl,
 } from '@wordpress/components';
 
 const PRESETS = [
@@ -39,6 +40,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		maxDays,
 		disabledWeekdays,
 		buttonText,
+		showQuantity,
 	} = attributes;
 
 	const blockProps = useBlockProps( {
@@ -72,7 +74,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						type="number"
 						label={ __( 'Product ID', 'cartessia' ) }
 						help={ __(
-							'Leave 0 to use the current product. Works with simple (non-variable) products.',
+							'Leave 0 to use the current product. On a variable product, shoppers choose the variation in the product form first.',
 							'cartessia'
 						) }
 						value={ productId || 0 }
@@ -92,6 +94,13 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ buttonText }
 						placeholder={ __( 'Add to cart', 'cartessia' ) }
 						onChange={ ( value ) => setAttributes( { buttonText: value } ) }
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __( 'Show a quantity selector', 'cartessia' ) }
+						help={ __( 'Lets shoppers add more than one at a time. Hidden for products sold one per order.', 'cartessia' ) }
+						checked={ !! showQuantity }
+						onChange={ ( value ) => setAttributes( { showQuantity: value } ) }
 						__nextHasNoMarginBottom
 					/>
 				</PanelBody>

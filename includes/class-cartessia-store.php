@@ -158,8 +158,16 @@ final class Cartessia_Store {
 					'selectOptions'  => __( 'Please choose an option first.', 'cartessia' ),
 					/* translators: %s: formatted total price. */
 					'totalIs'        => __( 'Total: %s', 'cartessia' ),
+					/* translators: %d: quantity. */
+					'quantityIs'     => __( 'Quantity: %d', 'cartessia' ),
 					'wishlistAdded'  => __( 'Added to your wishlist.', 'cartessia' ),
 					'wishlistRemoved' => __( 'Removed from your wishlist.', 'cartessia' ),
+					/* translators: %d: number of products in the wishlist (exactly 1). */
+					'wishlistItemsOne'  => __( '%d item', 'cartessia' ),
+					/* translators: %d: number of products in the wishlist. */
+					'wishlistItemsMany' => __( '%d items', 'cartessia' ),
+					/* translators: %s: number of items, for example "3 items". */
+					'wishlistNow'       => __( 'Wishlist: %s', 'cartessia' ),
 					/* translators: %d: number of matching products. */
 					'resultsCount'   => __( '%d products found.', 'cartessia' ),
 					'chooseDate'     => __( 'Choose a delivery date', 'cartessia' ),

@@ -204,6 +204,7 @@ function cartessia_demo_landing_markup( $ids ) {
 			'title' => 'Variation swatches',
 			'copy'  => cartessia_demo_p( 'Colour, image and button swatches for variable products. Every swatch is a real radio button with a name, so nobody has to guess what a coloured circle means.' )
 				. cartessia_demo_p( 'Four presets: Rounded, Square, Circle and Bordered. On product pages they replace the dropdowns automatically, like on the <a href="' . esc_url( get_permalink( $ids['tee'] ) ) . '">Aurora Knit Tee</a> page.' )
+				. ( cartessia_demo_has_110() ? cartessia_demo_p( 'In a product grid, each card gets its colours too. Choosing one shows that tee, as in the <a href="' . esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ) . '">shop</a>.' ) : '' )
 				. cartessia_demo_keys( array( $kbd( 'Tab' ) . ' reaches a group', $kbd( '←' ) . $kbd( '→' ) . ' choose a swatch' ) ),
 			'stage' => cartessia_demo_media( $ids['images']['sky'], $tee->get_name(), $tee->get_price_html(), $swap )
 				. cartessia_demo_html(
@@ -233,14 +234,15 @@ function cartessia_demo_landing_markup( $ids ) {
 			'title' => 'Quick view',
 			'flip'  => true,
 			'copy'  => cartessia_demo_p( 'Product details in a native dialog. Focus moves into it, ' . $kbd( 'Esc' ) . ' closes it, and focus goes back to the button you started from.' )
-				. cartessia_demo_p( 'Three layouts: Centered, Side and Compact. Swatches and add to cart work inside the dialog.' )
+				. cartessia_demo_p( cartessia_demo_has_110() ? 'Three layouts: Centered, Side and Compact. Swatches, a quantity field and add to cart work inside the dialog.' : 'Three layouts: Centered, Side and Compact. Swatches and add to cart work inside the dialog.' )
 				. cartessia_demo_keys( array( $kbd( 'Enter' ) . ' opens', $kbd( 'Esc' ) . ' closes and returns focus' ) ),
 			'stage' => cartessia_demo_media( $ids['images']['black'], $tee->get_name(), $tee->get_price_html() )
 				. cartessia_demo_block(
 					'cartessia/quick-view',
 					array(
-						'productId' => $ids['tee'],
-						'preset'    => 'centered',
+						'productId'    => $ids['tee'],
+						'preset'       => 'centered',
+						'showQuantity' => cartessia_demo_has_110(),
 					)
 				)
 				. cartessia_demo_html( cartessia_demo_readout( 'Press Enter on Quick view, then Esc to close it.' ) ),
@@ -253,7 +255,7 @@ function cartessia_demo_landing_markup( $ids ) {
 			'tone'  => 'surface',
 			'title' => 'Product customizer',
 			'copy'  => cartessia_demo_p( 'Engraving, monograms and paid add-ons. The running total is announced whenever it changes. Prices are checked again on the server, so nobody can lower them in the browser.' )
-				. cartessia_demo_p( 'What the customer chose appears in the cart, at checkout and on the order.' )
+				. cartessia_demo_p( cartessia_demo_has_110() ? 'What the customer chose appears in the cart, at checkout and on the order. It works on variable products too, and the total follows the chosen variation.' : 'What the customer chose appears in the cart, at checkout and on the order.' )
 				. cartessia_demo_keys( array( $kbd( 'Tab' ) . ' to the field and type', $kbd( '←' ) . $kbd( '→' ) . ' pick a gift option' ) ),
 			'stage' => cartessia_demo_media( $ids['images']['mug'], $mug->get_name(), $mug->get_price_html() )
 				. cartessia_demo_block(
@@ -276,6 +278,7 @@ function cartessia_demo_landing_markup( $ids ) {
 								'price' => 12,
 							),
 						),
+						'showQuantity'    => cartessia_demo_has_110(),
 					)
 				)
 				. cartessia_demo_html( cartessia_demo_readout( 'Type an engraving or pick a gift option.' ) ),
@@ -290,6 +293,7 @@ function cartessia_demo_landing_markup( $ids ) {
 			'flip'  => true,
 			'copy'  => cartessia_demo_p( 'A calendar grid for choosing a delivery day. Unavailable dates say so, instead of ignoring the click. Lead time and blocked weekdays are enforced on the server as well.' )
 				. cartessia_demo_p( 'Here: two days of lead time, no Sunday deliveries, and a 60-day window. Three layouts: Popover, Inline and Compact, with a native date field when JavaScript is off.' )
+				. ( cartessia_demo_has_110() ? cartessia_demo_p( 'With the product customizer on the same page, one button adds both. Try it on the <a href="' . esc_url( get_permalink( $ids['bouquet'] ) ) . '">Wildflower Bouquet</a> page: write a card message, choose a day, then add it to your cart.' ) : '' )
 				. cartessia_demo_keys(
 					array(
 						$kbd( '←' ) . $kbd( '→' ) . $kbd( '↑' ) . $kbd( '↓' ) . ' move by day and week',
@@ -306,6 +310,7 @@ function cartessia_demo_landing_markup( $ids ) {
 						'minLeadDays'      => 2,
 						'maxDays'          => 60,
 						'disabledWeekdays' => array( 0 ),
+						'showQuantity'     => cartessia_demo_has_110(),
 					)
 				)
 				. cartessia_demo_html( cartessia_demo_readout( 'Tab into the calendar, then use the arrow keys.' ) ),
@@ -318,7 +323,8 @@ function cartessia_demo_landing_markup( $ids ) {
 			'tone'  => 'surface',
 			'title' => 'Wishlist',
 			'copy'  => cartessia_demo_p( 'A save button that tells assistive technology whether the product is saved. The label changes to “Remove from wishlist” and the heart fills, so the state never depends on colour.' )
-				. cartessia_demo_p( 'Guests save in the browser; signed-in customers keep their list across devices. These three buttons and the one at the top of the page share one list.' ),
+				. cartessia_demo_p( 'Guests save in the browser; signed-in customers keep their list across devices. These three buttons and the one at the top of the page share one list.' )
+				. ( cartessia_demo_has_110() ? cartessia_demo_p( 'The heart in the header is the Wishlist Link block. It shows how many products are saved, and screen readers hear the new count when it changes.' ) : '' ),
 			'stage' => cartessia_demo_html( '<p class="cd-media__name">' . esc_html( $tee->get_name() ) . '</p>' )
 				. cartessia_demo_group(
 					cartessia_demo_group(

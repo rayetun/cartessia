@@ -66,6 +66,17 @@ function cartessia_demo_write_template( $type, $slug, $title, $content, $area = 
 }
 
 /**
+ * Whether the active Cartessia has the 1.1.0 blocks and settings (quantity,
+ * card swatches, Wishlist Link, Customizer and date together). Until the
+ * site runs 1.1.0, the demo builds the 1.0 pages.
+ *
+ * @return bool
+ */
+function cartessia_demo_has_110() {
+	return defined( 'CARTESSIA_VERSION' ) && version_compare( CARTESSIA_VERSION, '1.1.0', '>=' );
+}
+
+/**
  * The header: wordmark, a centred section menu, the mini cart and one button.
  *
  * @return string
@@ -94,7 +105,8 @@ function cartessia_demo_header_markup() {
 		cartessia_demo_html( '<a class="cd-wordmark" href="' . esc_url( $home ) . '">' . cartessia_demo_logo_svg( 34 ) . '<span>Cartessia</span></a>' )
 		. cartessia_demo_html( '<nav class="cd-nav" aria-label="Main"><ul>' . $nav . '</ul></nav>' )
 		. cartessia_demo_group(
-			cartessia_demo_block( 'woocommerce/mini-cart', array( 'className' => 'cd-minicart' ) )
+			( cartessia_demo_has_110() ? cartessia_demo_block( 'cartessia/wishlist-link', array( 'preset' => 'icon-count', 'className' => 'cd-wishlist-link' ) ) : '' )
+			. cartessia_demo_block( 'woocommerce/mini-cart', array( 'className' => 'cd-minicart' ) )
 			. cartessia_demo_html( '<a class="cd-btn cd-btn--primary" href="' . esc_url( CARTESSIA_DEMO_WPORG ) . '">Get it free</a>' ),
 			array( 'class' => 'cd-header__actions' )
 		),
@@ -169,6 +181,11 @@ function cartessia_demo_chrome() {
 	cartessia_demo_write_template( 'wp_template_part', 'footer', 'Footer', cartessia_demo_footer_markup(), 'footer' );
 	cartessia_demo_write_template( 'wp_template', 'front-page', 'Cartessia landing', cartessia_demo_shell( cartessia_demo_block( 'post-content', array( 'layout' => array( 'type' => 'default' ) ) ), 'cd-main cd-landing' ) );
 
+	if ( cartessia_demo_has_110() ) {
+		cartessia_demo_write_template( 'wp_template', 'archive-product', 'Shop', cartessia_demo_shell( cartessia_demo_shop_markup(), 'cd-main' ) );
+		cartessia_demo_write_template( 'wp_template', 'single-product-wildflower-bouquet', 'Wildflower Bouquet', cartessia_demo_shell( cartessia_demo_bouquet_markup(), 'cd-main' ) );
+	}
+
 	if ( ! cartessia_demo_is_public() ) {
 		return;
 	}
@@ -194,4 +211,122 @@ function cartessia_demo_chrome() {
 	)
 	. cartessia_demo_cta_markup();
 	cartessia_demo_write_template( 'wp_template', 'single', 'Single article', cartessia_demo_shell( $single, 'cd-main' ) );
+}
+
+/**
+ * Shop and category pages: a product grid whose cards carry colour swatches.
+ *
+ * @return string
+ */
+function cartessia_demo_shop_markup() {
+	$card = cartessia_demo_block( 'woocommerce/product-image', array( 'isDescendentOfQueryLoop' => true ) )
+		. cartessia_demo_block(
+			'post-title',
+			array(
+				'level'                    => 2,
+				'isLink'                   => true,
+				'className'                => 'cd-card__title',
+				'__woocommerceNamespace'   => 'woocommerce/product-collection/product-title',
+			)
+		)
+		. cartessia_demo_block( 'woocommerce/product-price', array( 'isDescendentOfQueryLoop' => true ) )
+		. cartessia_demo_block(
+			'cartessia/swatches',
+			array(
+				'size'       => 'small',
+				'showLabels' => false,
+			)
+		)
+		. cartessia_demo_block( 'woocommerce/product-button', array( 'isDescendentOfQueryLoop' => true ) );
+
+	$collection = cartessia_demo_block(
+		'woocommerce/product-collection',
+		array(
+			'queryId'       => 1,
+			'query'         => array(
+				'perPage'                   => 12,
+				'pages'                     => 0,
+				'offset'                    => 0,
+				'postType'                  => 'product',
+				'order'                     => 'asc',
+				'orderBy'                   => 'title',
+				'search'                    => '',
+				'exclude'                   => array(),
+				'inherit'                   => true,
+				'taxQuery'                  => array(),
+				'isProductCollectionBlock'  => true,
+				'woocommerceOnSale'         => false,
+				'woocommerceStockStatus'    => array( 'instock', 'outofstock', 'onbackorder' ),
+				'woocommerceAttributes'     => array(),
+				'woocommerceHandPickedProducts' => array(),
+			),
+			'tagName'       => 'div',
+			'displayLayout' => array(
+				'type'    => 'flex',
+				'columns' => 3,
+			),
+			'collection'    => 'woocommerce/product-collection/product-catalog',
+			'className'     => 'cd-shop__grid',
+		),
+		'<div class="wp-block-woocommerce-product-collection cd-shop__grid">'
+		. cartessia_demo_block( 'woocommerce/product-template', array(), $card )
+		. '</div>'
+	);
+
+	return cartessia_demo_group(
+		cartessia_demo_block( 'query-title', array( 'type' => 'archive', 'showPrefix' => false, 'className' => 'cd-section-title' ) )
+		. cartessia_demo_p( 'Choose a colour on a card to see that tee. The link then opens it with the colour already chosen.', 'cd-shop__intro' )
+		. $collection,
+		array( 'class' => 'cd-wrap cd-shop' )
+	);
+}
+
+/**
+ * The bouquet's page: a card message and a delivery day, added to the cart
+ * together with the Customizer's one button.
+ *
+ * @return string
+ */
+function cartessia_demo_bouquet_markup() {
+	$summary = cartessia_demo_block( 'post-title', array( 'level' => 1 ) )
+		. cartessia_demo_block( 'woocommerce/product-price', array( 'isDescendentOfSingleProductTemplate' => true ) )
+		. cartessia_demo_block( 'post-excerpt' )
+		. cartessia_demo_block(
+			'cartessia/customizer',
+			array(
+				'textLabel'       => 'Card message',
+				'textPlaceholder' => 'Up to 60 characters',
+				'textPrice'       => 0,
+				'textMaxLength'   => 60,
+				'optionsEnabled'  => true,
+				'optionsLabel'    => 'Extras',
+				'options'         => array(
+					array(
+						'label' => 'Glass vase',
+						'price' => 12,
+					),
+				),
+				'showQuantity'    => true,
+			)
+		)
+		. cartessia_demo_block(
+			'cartessia/delivery-date',
+			array(
+				'preset'           => 'inline',
+				'minLeadDays'      => 2,
+				'maxDays'          => 60,
+				'disabledWeekdays' => array( 0 ),
+			)
+		)
+		. cartessia_demo_p( 'The card message, the vase and the delivery day go into your cart together, as one item.', 'cd-note' )
+		. cartessia_demo_block( 'cartessia/wishlist', array( 'preset' => 'text' ) );
+
+	return cartessia_demo_group(
+		cartessia_demo_group(
+			cartessia_demo_block( 'post-featured-image', array( 'className' => 'cd-pdp__media' ) )
+			. cartessia_demo_group( $summary, array( 'class' => 'cd-pdp__summary' ) ),
+			array( 'class' => 'cd-pdp' )
+		),
+		array( 'class' => 'cd-wrap cd-pdp-wrap' )
+	);
 }

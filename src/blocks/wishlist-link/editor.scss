@@ -1,0 +1,9 @@
+/**
+ * Wishlist Link — editor-only styles.
+ *
+ * The preview is not a working link inside the editor.
+ */
+
+.wp-block-cartessia-wishlist-link .cartessia-wll__link {
+	pointer-events: none;
+}

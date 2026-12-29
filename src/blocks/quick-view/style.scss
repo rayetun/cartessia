@@ -6,6 +6,8 @@
  * prefers-reduced-motion.
  */
 
+@use "../../shared/quantity";
+
 .cartessia-qv__trigger,
 .cartessia-qv__add,
 .cartessia-qv__close {

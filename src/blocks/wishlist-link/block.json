@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cartessia/wishlist-link",
+	"version": "1.0.0",
+	"title": "Wishlist Link",
+	"category": "cartessia",
+	"icon": "heart",
+	"description": "A link to the wishlist page for your header, with a live count of saved products. The count is part of the link's name and is announced when it changes. Built to WCAG 2.2 AA.",
+	"keywords": [ "woocommerce", "wishlist", "header", "count", "favorites" ],
+	"textdomain": "cartessia",
+	"attributes": {
+		"pageId": {
+			"type": "number",
+			"default": 0
+		},
+		"preset": {
+			"type": "string",
+			"default": "icon-count"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		},
+		"color": {
+			"text": true,
+			"background": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
