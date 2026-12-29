@@ -1,0 +1,755 @@
+{
+  "label": "wishlist-ti-woocommerce-wishlist",
+  "plugin": {
+    "name": "TI WooCommerce Wishlist",
+    "slug": "ti-woocommerce-wishlist",
+    "version": "2.15.1"
+  },
+  "kind": "wishlist",
+  "url": "http://pinspot-dev.local/product/ablecart-demo-tee/",
+  "tested_at": "2026-12-29T05:46:59.296Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Default settings straight after activation. Logged-out guest. Product page of the variable tee (609), classic theme.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/css/webfont.min.css?ver=2.15.1",
+          "type": "link",
+          "decoded_bytes": 3320,
+          "transfer_bytes": 1168
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/css/public.min.css?ver=2.15.1",
+          "type": "link",
+          "decoded_bytes": 32946,
+          "transfer_bytes": 6043
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/js/public.js?ver=2.15.1",
+          "type": "script",
+          "decoded_bytes": 93844,
+          "transfer_bytes": 20399,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/fonts/tinvwl-webfont.woff2?ver=xu2uyi",
+          "type": "css",
+          "decoded_bytes": 4404,
+          "transfer_bytes": 4704
+        }
+      ],
+      "plugin_js_decoded_bytes": 93844,
+      "plugin_css_decoded_bytes": 36266,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 24
+    },
+    "axe_initial": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".summary > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>25.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".disabled-add-wishlist > .tinvwl_add_to_wishlist-text",
+            "html": "<span class=\"tinvwl_add_to_wishlist-text\">Add to Wishlist</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #e699b3, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>349.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "help": "Links must be distinguishable without relying on color",
+        "tags": [
+          "wcag2a",
+          "wcag141"
+        ],
+        "nodes": [
+          {
+            "target": "a[rel=\"tag\"]",
+            "html": "<a href=\"http://pinspot-dev.local/product-category/uncategorized/\" rel=\"tag\">Uncategorized</a>",
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.54:1 with the surrounding text. (Minimum contrast is 3:1, link text: #cc3366, surrounding text: #333333)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          }
+        ]
+      }
+    ],
+    "tab_walk": {
+      "total_stops": 25,
+      "region_stops": [
+        {
+          "idx": 10,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 15,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 18,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 21,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 24,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        },
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        },
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        },
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        },
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 5,
+        "controls_reached_by_tab": 5,
+        "region_tab_stops": 5,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".tinv-wraper",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wraper",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wraper",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wraper",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinv-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinvwl_add_to_wishlist_button",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinvwl_add_to_wishlist_button",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinvwl_add_to_wishlist_button",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".tinvwl_add_to_wishlist_button",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.reset_variations_alert.screen-reader-text",
+        "live": "polite",
+        "role": "alert"
+      },
+      {
+        "el": "div.woocommerce-variation.single_variation",
+        "live": null,
+        "role": "alert"
+      },
+      {
+        "el": "div#tinvwl-live-region",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_toggle": {
+      "reached": {
+        "tabs": 11,
+        "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after"
+      },
+      "tree_before": [
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "url_after": "http://pinspot-dev.local/product/ablecart-demo-tee/",
+      "navigated": false,
+      "focus_after": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+      "dialogs_open": [],
+      "announcements": {
+        "live": [],
+        "visualOnly": []
+      },
+      "tree_after": [
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinv-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "after_mouse_click": {
+        "tree": [
+          {
+            "selector": ".tinv-wraper",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wraper",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wraper",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wraper",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinv-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinvwl_add_to_wishlist_button",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinvwl_add_to_wishlist_button",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinvwl_add_to_wishlist_button",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".tinvwl_add_to_wishlist_button",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          }
+        ],
+        "announcements": {
+          "live": [],
+          "visualOnly": []
+        }
+      }
+    },
+    "popup_escape": {
+      "popup_visible_before": false,
+      "popup_visible_after_escape": false,
+      "focus_after": "body"
+    },
+    "axe_after_toggle": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".summary > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>25.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".disabled-add-wishlist > .tinvwl_add_to_wishlist-text",
+            "html": "<span class=\"tinvwl_add_to_wishlist-text\">Add to Wishlist</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #e699b3, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>349.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "help": "Links must be distinguishable without relying on color",
+        "tags": [
+          "wcag2a",
+          "wcag141"
+        ],
+        "nodes": [
+          {
+            "target": "a[rel=\"tag\"]",
+            "html": "<a href=\"http://pinspot-dev.local/product-category/uncategorized/\" rel=\"tag\">Uncategorized</a>",
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.54:1 with the surrounding text. (Minimum contrast is 3:1, link text: #cc3366, surrounding text: #333333)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          }
+        ]
+      }
+    ]
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ],
+  "js_dialogs": [
+    {
+      "type": "alert",
+      "message": "Please select some product options before adding this product to your wishlist."
+    }
+  ],
+  "load_ms": 199305
+}

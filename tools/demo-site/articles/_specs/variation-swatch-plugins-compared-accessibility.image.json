@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Swatch plugins compared","highlight":"who can use them without a mouse","out":"../variation-swatch-plugins-compared-accessibility.png",
+ "visual":{"type":"checklist","items":[{"text":"GetWooPlugins: keyboard works","state":"ok"},{"text":"CartFlows: no keyboard access","state":"bad"},{"text":"WCBoost: keyboard works","state":"ok"},{"text":"AovUp: no keyboard access","state":"bad"},{"text":"Cartessia: radio group, arrows","state":"ok","focus":true}]}}

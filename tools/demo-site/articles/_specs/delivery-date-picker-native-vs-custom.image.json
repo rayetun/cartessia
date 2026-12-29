@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Delivery date pickers","highlight":"native input or a custom calendar","out":"../delivery-date-picker-native-vs-custom.png",
+ "visual":{"type":"checklist","items":[{"text":"Arrow keys move by day","focus":true},"Every date has a full name","Unavailable dates say so","Escape closes, focus returns","Works without JavaScript"]}}

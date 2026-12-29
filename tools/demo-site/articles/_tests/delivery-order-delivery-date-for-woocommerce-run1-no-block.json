@@ -1,0 +1,143 @@
+{
+  "label": "delivery-order-delivery-date-for-woocommerce",
+  "plugin": {
+    "name": "Order Delivery Date for WooCommerce (Tyche Softwares)",
+    "slug": "order-delivery-date-for-woocommerce",
+    "version": "5.0.1"
+  },
+  "kind": "delivery",
+  "url": "http://pinspot-dev.local/checkout/",
+  "tested_at": "2026-12-29T06:14:12.781Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Delivery date enabled (orddd_lite_enable_delivery_date=on) and Sunday turned off; everything else default. The field sits on the checkout page, so one simple product (840) is added to the cart first. Enter is not pressed, so the checkout form is never submitted.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/css/themes/smoothness/jquery-ui.css?ver=5.0.1",
+          "type": "link",
+          "decoded_bytes": 35662,
+          "transfer_bytes": 300
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/css/datepicker.css?ver=5.0.1",
+          "type": "link",
+          "decoded_bytes": 9510,
+          "transfer_bytes": 300
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/js/i18n/jquery.ui.datepicker-en-GB.js?ver=5.0.1",
+          "type": "script",
+          "decoded_bytes": 899,
+          "transfer_bytes": 781,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/js/orddd-lite-initialize-datepicker.js?ver=5.0.1",
+          "type": "script",
+          "decoded_bytes": 42443,
+          "transfer_bytes": 7865,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/js/express-checkout-delivery-date.js?ver=1798524907",
+          "type": "script",
+          "decoded_bytes": 1596,
+          "transfer_bytes": 903,
+          "mentions_jquery": false,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/js/accessibility.js?ver=5.0.1",
+          "type": "script",
+          "decoded_bytes": 0,
+          "transfer_bytes": 300,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/build/frontend/style-index.css?ver=54bd5cf285e9ffc7abe3",
+          "type": "link",
+          "decoded_bytes": 1183,
+          "transfer_bytes": 300
+        },
+        {
+          "url": "/wp-content/plugins/order-delivery-date-for-woocommerce/build/frontend/orddd-block-frontend.js?ver=54bd5cf285e9ffc7abe3",
+          "type": "script",
+          "decoded_bytes": 10162,
+          "transfer_bytes": 3711,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        }
+      ],
+      "plugin_js_decoded_bytes": 55100,
+      "plugin_css_decoded_bytes": 46355,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 79
+    },
+    "axe_initial": [],
+    "inspect": [],
+    "tab_walk": {
+      "total_stops": 17,
+      "region_stops": [],
+      "region_controls": [],
+      "summary": {
+        "controls_found": 0,
+        "controls_reached_by_tab": 0,
+        "region_tab_stops": 0,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [],
+    "live_regions_present": [
+      {
+        "el": "div.wc-block-checkout__no-payment-methods-notice.wc-block-components-notice-banner.is-error",
+        "live": null,
+        "role": "alert"
+      },
+      {
+        "el": "div#a11y-speak-assertive.a11y-speak-region",
+        "live": "assertive",
+        "role": null
+      },
+      {
+        "el": "div#a11y-speak-polite.a11y-speak-region",
+        "live": "polite",
+        "role": null
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_use": {
+      "reached": null
+    },
+    "popup_tree": {
+      "tree": [],
+      "cells": null,
+      "axe_popup": {
+        "error": "No elements found for include in page Context"
+      },
+      "escape_closes": true
+    }
+  },
+  "console_errors": [
+    "Warning: Invalid DOM property `%s`. Did you mean `%s`?%s class className \n    at small\n    at div\n    at n (http://pinspot-dev.local/wp-content/plugins/order-delivery-date-for-woocommerce/build/frontend/orddd-block-frontend.js?ver=54bd5cf285e9ffc7abe3:1:2575)\n    at div\n    at div\n    at div\n    at ",
+    "Warning: `value` prop on `%s` should not be null. Consider using an empty string to clear the component or `undefined` for uncontrolled components.%s input \n    at input\n    at div\n    at http://pinspot-dev.local/wp-content/plugins/woocommerce/assets/client/blocks/wc-cart-checkout-base-frontend.js?v",
+    "Warning: A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/",
+    "pageerror: undefined"
+  ],
+  "js_dialogs": [],
+  "pre_load_ms": 45851,
+  "load_ms": 25393
+}

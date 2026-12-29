@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"The European Accessibility Act","highlight":"and your WooCommerce store","out":"../european-accessibility-act-woocommerce.png",
+ "visual":{"type":"checklist","items":[{"text":"Walk the journey by keyboard","focus":true},"Run an automated scan","Listen with a screen reader","Fix components at the source",{"text":"Publish a statement","state":"todo"}]}}

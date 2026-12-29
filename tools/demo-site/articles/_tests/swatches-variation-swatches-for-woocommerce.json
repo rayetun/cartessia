@@ -1,0 +1,222 @@
+{
+  "label": "swatches-variation-swatches-for-woocommerce",
+  "plugin": {
+    "slug": "variation-swatches-for-woocommerce",
+    "name": "Variation Swatches for WooCommerce (AovUp)",
+    "version": "2.2.10"
+  },
+  "kind": "swatch",
+  "url": "http://pinspot-dev.local/product/ablecart-demo-tee/",
+  "tested_at": "2026-12-29T04:44:32.295Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Default settings. pa_color set to attribute type 'color' with term colours under the 'color' term meta key (black #111111, sand #d8c3a5, sky #2f6fed).",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/variation-swatches-for-woocommerce/assets/css/frontend.css?ver=2.2.10",
+          "type": "link",
+          "decoded_bytes": 129678,
+          "transfer_bytes": 6497
+        },
+        {
+          "url": "/wp-content/plugins/variation-swatches-for-woocommerce/assets/js/frontend.js?ver=2.2.10",
+          "type": "script",
+          "decoded_bytes": 16424,
+          "transfer_bytes": 3974,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        }
+      ],
+      "plugin_js_decoded_bytes": 16424,
+      "plugin_css_decoded_bytes": 129678,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 24
+    },
+    "axe_initial": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".summary > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>25.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "help": "Links must be distinguishable without relying on color",
+        "tags": [
+          "wcag2a",
+          "wcag141"
+        ],
+        "nodes": [
+          {
+            "target": "a[rel=\"tag\"]",
+            "html": "<a href=\"http://pinspot-dev.local/product-category/uncategorized/\" rel=\"tag\">Uncategorized</a>",
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.54:1 with the surrounding text. (Minimum contrast is 3:1, link text: #cc3366, surrounding text: #333333)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          }
+        ]
+      }
+    ],
+    "tab_walk": {
+      "total_stops": 19,
+      "region_stops": [],
+      "region_controls": [
+        {
+          "el": "div.swatch.swatch-shape-circle.swatch-type-color",
+          "tag": "div",
+          "role": null,
+          "tabindex": null,
+          "text": "Black",
+          "title": null,
+          "ariaLabel": null,
+          "reached": false
+        },
+        {
+          "el": "div.swatch.swatch-shape-circle.swatch-type-color",
+          "tag": "div",
+          "role": null,
+          "tabindex": null,
+          "text": "Sand",
+          "title": null,
+          "ariaLabel": null,
+          "reached": false
+        },
+        {
+          "el": "div.swatch.swatch-shape-circle.swatch-type-color",
+          "tag": "div",
+          "role": null,
+          "tabindex": null,
+          "text": "Sky",
+          "title": null,
+          "ariaLabel": null,
+          "reached": false
+        }
+      ],
+      "summary": {
+        "controls_found": 3,
+        "controls_reached_by_tab": 0,
+        "region_tab_stops": 0,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": "table.variations",
+        "tree": {
+          "role": "none",
+          "children": [
+            {
+              "role": "StaticText",
+              "name": "Color"
+            },
+            {
+              "role": "StaticText",
+              "name": "Black"
+            },
+            {
+              "role": "StaticText",
+              "name": "Sand"
+            },
+            {
+              "role": "StaticText",
+              "name": "Sky"
+            }
+          ]
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.reset_variations_alert.screen-reader-text",
+        "live": "polite",
+        "role": "alert"
+      },
+      {
+        "el": "div.woocommerce-variation.single_variation",
+        "live": null,
+        "role": "alert"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_select": {
+      "reached": null,
+      "before": "",
+      "after": {}
+    },
+    "mouse_select_announcement": {
+      "clicked": "div.swatch.swatch-shape-circle.swatch-type-color",
+      "select": "sky",
+      "announcements": {
+        "live": [],
+        "visualOnly": []
+      }
+    },
+    "accessibility_tree_after": [
+      {
+        "selector": "table.variations",
+        "tree": {
+          "role": "none",
+          "children": [
+            {
+              "role": "StaticText",
+              "name": "Color"
+            },
+            {
+              "role": "StaticText",
+              "name": "Black"
+            },
+            {
+              "role": "StaticText",
+              "name": "Sand"
+            },
+            {
+              "role": "StaticText",
+              "name": "Sky"
+            },
+            {
+              "role": "link",
+              "name": "Clear options",
+              "children": [
+                {
+                  "role": "StaticText",
+                  "name": "Clear"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "load_ms": 36575
+}

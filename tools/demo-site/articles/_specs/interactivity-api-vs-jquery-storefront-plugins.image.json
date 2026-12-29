@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Interactivity API vs jQuery","highlight":"what storefront plugins load","out":"../interactivity-api-vs-jquery-storefront-plugins.png",
+ "visual":{"type":"bars","title":"Swatch script, uncompressed","items":[{"label":"GetWooPlugins 2.7.0","value":100,"note":"37.5 KB","tone":"muted"},{"label":"CartFlows 1.0.15","value":45.3,"note":"17.0 KB","tone":"muted"},{"label":"WCBoost 1.1.6","value":19.2,"note":"7.2 KB","tone":"muted"},{"label":"Cartessia 1.0.0","value":4.5,"note":"1.7 KB"}]}}

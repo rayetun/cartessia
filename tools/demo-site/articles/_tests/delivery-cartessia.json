@@ -1,0 +1,772 @@
+{
+  "label": "delivery-cartessia",
+  "plugin": {
+    "slug": "cartessia",
+    "name": "Cartessia",
+    "version": "1.0.0"
+  },
+  "kind": "delivery",
+  "url": "http://pinspot-dev.local/ablecart-demo/",
+  "tested_at": "2026-12-29T05:10:35.638Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Cartessia 1.0.0 from wordpress.org (folder cartessia-100), blocks on the demo page (page 613), default presets unless noted. Delivery Date block, popover preset, product 633, maxDays 45.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3508,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3200,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+          "type": "script",
+          "decoded_bytes": 1717,
+          "transfer_bytes": 1069,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+          "type": "script",
+          "decoded_bytes": 3475,
+          "transfer_bytes": 1700,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+          "type": "script",
+          "decoded_bytes": 2455,
+          "transfer_bytes": 1485,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+          "type": "script",
+          "decoded_bytes": 1357,
+          "transfer_bytes": 895,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+          "type": "script",
+          "decoded_bytes": 8374,
+          "transfer_bytes": 3023,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53",
+          "type": "script",
+          "decoded_bytes": 3098,
+          "transfer_bytes": 1535,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        }
+      ],
+      "plugin_js_decoded_bytes": 20476,
+      "plugin_css_decoded_bytes": 6708,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [
+        "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+        "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+        "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+        "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53"
+      ],
+      "total_script_tags": 21
+    },
+    "axe_initial": [],
+    "tab_walk": {
+      "total_stops": 14,
+      "region_stops": [
+        {
+          "idx": 9,
+          "el": "button.cartessia-dp__toggle",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(170, 94, 152)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 10,
+          "el": "button.cartessia-dp__add",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg"
+            ],
+            "outlineWhenFocused": "3px solid rgb(227, 236, 250)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "button.cartessia-dp__toggle",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Choose a delivery date",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.cartessia-dp__add",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to cart",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 2,
+        "controls_reached_by_tab": 2,
+        "region_tab_stops": 2,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".wp-block-cartessia-delivery-date",
+        "tree": {
+          "role": "generic",
+          "children": [
+            {
+              "role": "StaticText",
+              "name": "Delivery date"
+            },
+            {
+              "role": "button",
+              "name": "Choose a delivery date ▾",
+              "expanded": false
+            },
+            {
+              "role": "status"
+            },
+            {
+              "role": "button",
+              "name": "Add to cart"
+            },
+            {
+              "role": "status"
+            }
+          ]
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "p.cartessia-dp__chosen",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-dp__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-wl-items__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_use": {
+      "reached": {
+        "tabs": 10,
+        "el": "button.cartessia-dp__toggle"
+      },
+      "sequence": [
+        {
+          "focus": "td.cartessia-dp__day",
+          "inRegion": true,
+          "popupVisible": [
+            "div#cartessia-dp-5-cal.cartessia-dp__calendar"
+          ],
+          "focusInPopup": true,
+          "values": "",
+          "key": "Enter"
+        },
+        {
+          "focus": "td.cartessia-dp__day",
+          "inRegion": true,
+          "popupVisible": [
+            "div#cartessia-dp-5-cal.cartessia-dp__calendar"
+          ],
+          "focusInPopup": true,
+          "values": "",
+          "key": "ArrowRight"
+        },
+        {
+          "focus": "td.cartessia-dp__day",
+          "inRegion": true,
+          "popupVisible": [
+            "div#cartessia-dp-5-cal.cartessia-dp__calendar"
+          ],
+          "focusInPopup": true,
+          "values": "",
+          "key": "ArrowDown"
+        },
+        {
+          "focus": "button.cartessia-dp__toggle",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "2027-01-08",
+          "key": "Enter"
+        },
+        {
+          "focus": "button.cartessia-dp__add",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "2027-01-08",
+          "key": "Tab"
+        },
+        {
+          "focus": "button.cartessia-dp__add",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "2027-01-08",
+          "key": "Enter"
+        },
+        {
+          "focus": "button.cartessia-dp__add",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "2027-01-08",
+          "key": "Escape"
+        }
+      ],
+      "announcements": {
+        "live": [
+          {
+            "t": 1798521128677,
+            "how": "added",
+            "politeness": "polite",
+            "region": "cartessia-dp__announce screen-reader-text",
+            "text": "January 2027"
+          },
+          {
+            "t": 1798521130525,
+            "how": "added",
+            "politeness": "polite",
+            "region": "cartessia-dp__chosen",
+            "text": "Friday, 8 January 2027"
+          },
+          {
+            "t": 1798521130525,
+            "how": "added",
+            "politeness": "polite",
+            "region": "cartessia-dp__announce screen-reader-text",
+            "text": "Selected delivery date: Friday, 8 January 2027"
+          }
+        ],
+        "visualOnly": [
+          {
+            "t": 1798521128676,
+            "tag": "div",
+            "cls": "cartessia-dp__cal-header",
+            "text": "‹ January 2027 ›"
+          },
+          {
+            "t": 1798521128677,
+            "tag": "table",
+            "cls": "cartessia-dp__grid",
+            "text": "Mon Tue Wed Thu Fri Sat Sun 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31"
+          }
+        ]
+      }
+    },
+    "popup_tree": {
+      "tree": [
+        {
+          "selector": ".cartessia-dp__calendar",
+          "tree": {
+            "role": "generic",
+            "children": [
+              {
+                "role": "button",
+                "name": "Previous month"
+              },
+              {
+                "role": "StaticText",
+                "name": "January 2027"
+              },
+              {
+                "role": "button",
+                "name": "Next month"
+              },
+              {
+                "role": "StaticText",
+                "name": "Mon"
+              },
+              {
+                "role": "StaticText",
+                "name": "Tue"
+              },
+              {
+                "role": "StaticText",
+                "name": "Wed"
+              },
+              {
+                "role": "StaticText",
+                "name": "Thu"
+              },
+              {
+                "role": "StaticText",
+                "name": "Fri"
+              },
+              {
+                "role": "StaticText",
+                "name": "Sat"
+              },
+              {
+                "role": "StaticText",
+                "name": "Sun"
+              },
+              {
+                "role": "gridcell",
+                "name": "Friday, 1 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "1"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Saturday, 2 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "2"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Sunday, 3 January 2027 — This date is not available.",
+                "selected": false,
+                "disabled": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "3"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Monday, 4 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "4"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Tuesday, 5 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "5"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Wednesday, 6 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "6"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Thursday, 7 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "7"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Friday, 8 January 2027",
+                "selected": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "8"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Saturday, 9 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "9"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Sunday, 10 January 2027 — This date is not available.",
+                "selected": false,
+                "disabled": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "10"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Monday, 11 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "11"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Tuesday, 12 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "12"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Wednesday, 13 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "13"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Thursday, 14 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "14"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Friday, 15 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "15"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Saturday, 16 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "16"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Sunday, 17 January 2027 — This date is not available.",
+                "selected": false,
+                "disabled": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "17"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Monday, 18 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "18"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Tuesday, 19 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "19"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Wednesday, 20 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "20"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Thursday, 21 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "21"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Friday, 22 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "22"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Saturday, 23 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "23"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Sunday, 24 January 2027 — This date is not available.",
+                "selected": false,
+                "disabled": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "24"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Monday, 25 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "25"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Tuesday, 26 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "26"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Wednesday, 27 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "27"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Thursday, 28 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "28"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Friday, 29 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "29"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Saturday, 30 January 2027",
+                "selected": false,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "30"
+                  }
+                ]
+              },
+              {
+                "role": "gridcell",
+                "name": "Sunday, 31 January 2027 — This date is not available.",
+                "selected": false,
+                "disabled": true,
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "31"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cells": {
+        "count": 37,
+        "focusable": 3,
+        "sample": [
+          {
+            "el": "td.cartessia-dp__day.is-disabled",
+            "tabindex": "-1",
+            "label": "Sunday, 3 January 2027 — This date is not available.",
+            "text": "3"
+          },
+          {
+            "el": "td.cartessia-dp__day",
+            "tabindex": "-1",
+            "label": "Monday, 4 January 2027",
+            "text": "4"
+          },
+          {
+            "el": "td.cartessia-dp__day",
+            "tabindex": "-1",
+            "label": "Tuesday, 5 January 2027",
+            "text": "5"
+          },
+          {
+            "el": "td.cartessia-dp__day",
+            "tabindex": "-1",
+            "label": "Wednesday, 6 January 2027",
+            "text": "6"
+          }
+        ]
+      },
+      "axe_popup": [],
+      "escape_closes": true
+    }
+  },
+  "load_ms": 46222
+}

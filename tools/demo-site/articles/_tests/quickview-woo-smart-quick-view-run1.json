@@ -1,0 +1,687 @@
+{
+  "label": "quickview-woo-smart-quick-view",
+  "plugin": {
+    "name": "WPC Smart Quick View for WooCommerce",
+    "slug": "woo-smart-quick-view",
+    "version": "4.4.5"
+  },
+  "kind": "quickview",
+  "url": "http://pinspot-dev.local/shop/",
+  "tested_at": "2026-12-29T05:57:11.232Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Default settings straight after activation. Shop page (classic theme). The first Quick view button on the page is tested.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/slick/slick.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 1750,
+          "transfer_bytes": 844
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/perfect-scrollbar/css/perfect-scrollbar.min.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 4631,
+          "transfer_bytes": 924
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/perfect-scrollbar/css/custom-theme.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 4000,
+          "transfer_bytes": 937
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/magnific-popup/magnific-popup.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 7426,
+          "transfer_bytes": 2129
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/feather/feather.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 342,
+          "transfer_bytes": 469
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/css/frontend.css?ver=4.4.5",
+          "type": "link",
+          "decoded_bytes": 24188,
+          "transfer_bytes": 3975
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/slick/slick.min.js?ver=4.4.5",
+          "type": "script",
+          "decoded_bytes": 42863,
+          "transfer_bytes": 10734,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.min.js?ver=4.4.5",
+          "type": "script",
+          "decoded_bytes": 25333,
+          "transfer_bytes": 6807,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/libs/magnific-popup/jquery.magnific-popup.min.js?ver=4.4.5",
+          "type": "script",
+          "decoded_bytes": 20512,
+          "transfer_bytes": 7772,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/woo-smart-quick-view/assets/js/frontend.js?ver=4.4.5",
+          "type": "script",
+          "decoded_bytes": 11625,
+          "transfer_bytes": 2870,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        }
+      ],
+      "plugin_js_decoded_bytes": 100333,
+      "plugin_css_decoded_bytes": 42337,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 20
+    },
+    "axe_initial": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".post-609 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>25.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-633 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > ins > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>14.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-839 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>79.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-840 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>149.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-838 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>229.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-835 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>1,299.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-836 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>189.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>349.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-837 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > ins > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>279.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".post-751 > .woocommerce-LoopProduct-link.woocommerce-loop-product__link > .price > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>19.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 10.3pt (13.712px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "tab_walk": {
+      "total_stops": 39,
+      "region_stops": [
+        {
+          "idx": 8,
+          "el": "button.woosq-btn.woosq-btn-609",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(188, 75, 129)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 11,
+          "el": "button.woosq-btn.woosq-btn-633",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(148, 110, 174)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 14,
+          "el": "button.woosq-btn.woosq-btn-990",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(204, 51, 102)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 17,
+          "el": "button.woosq-btn.woosq-btn-839",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(148, 110, 174)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 20,
+          "el": "button.woosq-btn.woosq-btn-840",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(198, 60, 112)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 23,
+          "el": "button.woosq-btn.woosq-btn-838",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(187, 76, 129)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 26,
+          "el": "button.woosq-btn.woosq-btn-835",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(170, 94, 151)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 29,
+          "el": "button.woosq-btn.woosq-btn-836",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(149, 110, 173)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 32,
+          "el": "button.woosq-btn.woosq-btn-837",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(71, 117, 210)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 35,
+          "el": "button.woosq-btn.woosq-btn-751",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(187, 76, 129)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 38,
+          "el": "button.woosq-btn.woosq-btn-753",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(170, 94, 152)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "button.woosq-btn.woosq-btn-609",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-633",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-990",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-839",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-840",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-838",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-835",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-836",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-837",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-751",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.woosq-btn.woosq-btn-753",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 11,
+        "controls_reached_by_tab": 11,
+        "region_tab_stops": 11,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".woosq-btn",
+        "tree": {
+          "role": "button",
+          "name": "Quick view"
+        }
+      },
+      {
+        "selector": ".woosq-btn",
+        "tree": {
+          "role": "button",
+          "name": "Quick view"
+        }
+      },
+      {
+        "selector": ".woosq-btn",
+        "tree": {
+          "role": "button",
+          "name": "Quick view"
+        }
+      },
+      {
+        "selector": ".woosq-btn",
+        "tree": {
+          "role": "button",
+          "name": "Quick view"
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "p.woocommerce-result-count",
+        "live": null,
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "dialog": {
+      "reached": {
+        "tabs": 9,
+        "el": "button.woosq-btn.woosq-btn-609"
+      },
+      "opened_with": "keyboard Enter",
+      "trigger": "button.woosq-btn.woosq-btn-609",
+      "open_ms": 9798,
+      "dialog": {
+        "el": "div#woosq-popup.woosq-popup.mfp-with-anim",
+        "role_el": "div#woosq-popup.woosq-popup.mfp-with-anim",
+        "tag": "div",
+        "role": null,
+        "aria_modal": null,
+        "labelledby": null,
+        "label": null,
+        "native_modal": null,
+        "focus_inside": false,
+        "focus": "div.mfp-wrap.mfp-gallery.mfp-close-btn-in"
+      },
+      "dialog_tree": [
+        {
+          "selector": "#woosq-popup",
+          "tree": {
+            "role": "generic",
+            "children": [
+              {
+                "role": "image",
+                "name": "Placeholder"
+              },
+              {
+                "role": "heading",
+                "name": "AbleCart Demo Tee",
+                "level": 1
+              },
+              {
+                "role": "StaticText",
+                "name": "$"
+              },
+              {
+                "role": "StaticText",
+                "name": "25.00"
+              },
+              {
+                "role": "form",
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "Color"
+                  },
+                  {
+                    "role": "combobox",
+                    "name": "Color",
+                    "value": "Choose an option",
+                    "expanded": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "name": "Choose an option",
+                        "selected": true
+                      },
+                      {
+                        "role": "option",
+                        "name": "Black",
+                        "selected": false
+                      },
+                      {
+                        "role": "option",
+                        "name": "Sand",
+                        "selected": false
+                      },
+                      {
+                        "role": "option",
+                        "name": "Sky",
+                        "selected": false
+                      }
+                    ]
+                  },
+                  {
+                    "role": "alert"
+                  },
+                  {
+                    "role": "StaticText",
+                    "name": "AbleCart Demo Tee quantity"
+                  },
+                  {
+                    "role": "spinbutton",
+                    "name": "AbleCart Demo Tee quantity",
+                    "value": 1
+                  },
+                  {
+                    "role": "button",
+                    "name": "Add to cart"
+                  }
+                ]
+              },
+              {
+                "role": "StaticText",
+                "name": "SKU: "
+              },
+              {
+                "role": "StaticText",
+                "name": "N/A"
+              },
+              {
+                "role": "StaticText",
+                "name": " "
+              },
+              {
+                "role": "StaticText",
+                "name": "Category: "
+              },
+              {
+                "role": "link",
+                "name": "Uncategorized",
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "Uncategorized"
+                  }
+                ]
+              },
+              {
+                "role": "button",
+                "name": " ×",
+                "description": "Close (Esc)"
+              }
+            ]
+          }
+        }
+      ],
+      "tab_40": {
+        "inside": 25,
+        "outside": 15,
+        "first_outside": {
+          "el": "button.mfp-arrow.mfp-arrow-left.mfp-prevent-close",
+          "inside": false
+        },
+        "distinct_inside": [
+          "select#pa_color",
+          "input#quantity_6b334c7879f9b.input-text.qty.text",
+          "button.single_add_to_cart_button.button.alt",
+          "a",
+          "button.mfp-close"
+        ]
+      },
+      "axe_dialog_open": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": "p > .woocommerce-Price-amount.amount > bdi",
+              "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>25.00</bdi>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #958e09, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "after_escape": {
+        "dialog_visible": false,
+        "focus": "button.woosq-btn.woosq-btn-609",
+        "focus_on_trigger": true
+      }
+    }
+  },
+  "console_errors": [],
+  "js_dialogs": [],
+  "load_ms": 129108
+}

@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Cartessia demo store",
-		"description": "WooCommerce with every Cartessia block on one page: swatches, quick view, customizer, delivery date and wishlist.",
+		"description": "A WooCommerce store built from Cartessia blocks: variation swatches, quick view, a product customizer, a delivery date picker and a wishlist.",
 		"author": "rayetun",
 		"categories": [
 			"WooCommerce",
@@ -40,52 +40,234 @@
 			}
 		},
 		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
 			"step": "mkdir",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo"
+			"path": "/wordpress/wp-content/plugins/cartessia-demo"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/fonts"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc"
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo/tee-black.png",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/demo.js",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/.playground/media/tee-black.png"
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/demo.js"
 			}
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo/tee-sky.png",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/fonts/OFL.txt",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/.playground/media/tee-sky.png"
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/fonts/OFL.txt"
 			}
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo/tee-sand.png",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/fonts/atkinson-mono.woff2",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/.playground/media/tee-sand.png"
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/fonts/atkinson-mono.woff2"
 			}
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo/mug.png",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/fonts/atkinson-next.woff2",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/.playground/media/mug.png"
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/fonts/atkinson-next.woff2"
 			}
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/cartessia-demo/bouquet.png",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/bouquet.png",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/.playground/media/bouquet.png"
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/bouquet.png"
 			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/icon-256.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/icon-256.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/icon.svg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/icon.svg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/mug.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/mug.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/og.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/og.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/tee-black.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/tee-black.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/tee-sand.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/tee-sand.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/img/tee-sky.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/img/tee-sky.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/assets/site.css",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/assets/site.css"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/cartessia-demo.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/cartessia-demo.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/admin.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/admin.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/articles.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/articles.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/blocks.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/blocks.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/build.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/build.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/chrome.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/chrome.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/front.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/front.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/guard.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/guard.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/journal.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/journal.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/pages.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/pages.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/plugins/cartessia-demo/inc/store.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/rayetun/cartessia/main/tools/demo-site/cartessia-demo/inc/store.php"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "cartessia-demo/cartessia-demo.php"
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php\n/**\n * Cartessia demo store setup for WordPress Playground.\n *\n * Runs once inside the Live Preview / demo blueprint (see build-blueprint.mjs):\n * creates the Color + Size attributes with swatch colours, three demo products,\n * and a \"Cartessia demo\" page showing every block. Uses WooCommerce CRUD only.\n *\n * Not part of the plugin: this folder is excluded from SVN by .distignore.\n */\n\nrequire_once '/wordpress/wp-load.php';\n\n// Store settings: skip onboarding, open the store, pretty permalinks.\nupdate_option( 'blogname', 'Cartessia demo store' );\nupdate_option( 'blogdescription', 'Accessible product blocks for WooCommerce' );\nupdate_option( 'permalink_structure', '/%postname%/' );\nupdate_option( 'woocommerce_coming_soon', 'no' );\nupdate_option( 'woocommerce_store_pages_only', 'no' );\nupdate_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );\nupdate_option( 'woocommerce_task_list_hidden', 'yes' );\nupdate_option( 'woocommerce_task_list_complete', 'yes' );\nupdate_option( 'woocommerce_show_marketplace_suggestions', 'no' );\nupdate_option( 'woocommerce_allow_tracking', 'no' );\nupdate_option( 'woocommerce_currency', 'USD' );\nupdate_option( 'woocommerce_default_country', 'US:CA' );\n\n// Product attributes and their terms. A hex value becomes the swatch colour.\n$cartessia_attributes = array(\n\t'color' => array(\n\t\t'label' => 'Color',\n\t\t'terms' => array(\n\t\t\t'Black' => '#1F2933',\n\t\t\t'Sky'   => '#38BDF8',\n\t\t\t'Sand'  => '#D9C4A1',\n\t\t),\n\t),\n\t'size'  => array(\n\t\t'label' => 'Size',\n\t\t'terms' => array(\n\t\t\t'S' => '',\n\t\t\t'M' => '',\n\t\t\t'L' => '',\n\t\t),\n\t),\n);\n\n$cartessia_tax = array();\nforeach ( $cartessia_attributes as $slug => $def ) {\n\t$attribute_id = wc_attribute_taxonomy_id_by_name( $slug );\n\tif ( ! $attribute_id ) {\n\t\t$attribute_id = wc_create_attribute(\n\t\t\tarray(\n\t\t\t\t'name'         => $def['label'],\n\t\t\t\t'slug'         => $slug,\n\t\t\t\t'type'         => 'select',\n\t\t\t\t'order_by'     => 'menu_order',\n\t\t\t\t'has_archives' => false,\n\t\t\t)\n\t\t);\n\t}\n\t$taxonomy = wc_attribute_taxonomy_name( $slug );\n\n\t// The taxonomy is only registered on the next request; register it now so terms can be added.\n\tif ( ! taxonomy_exists( $taxonomy ) ) {\n\t\tregister_taxonomy(\n\t\t\t$taxonomy,\n\t\t\tarray( 'product' ),\n\t\t\tarray(\n\t\t\t\t'hierarchical' => false,\n\t\t\t\t'label'        => $def['label'],\n\t\t\t\t'rewrite'      => false,\n\t\t\t)\n\t\t);\n\t}\n\n\t$cartessia_tax[ $slug ] = array(\n\t\t'id'       => (int) $attribute_id,\n\t\t'taxonomy' => $taxonomy,\n\t\t'terms'    => array(),\n\t);\n\n\tforeach ( $def['terms'] as $name => $hex ) {\n\t\t$term = term_exists( $name, $taxonomy );\n\t\tif ( ! $term ) {\n\t\t\t$term = wp_insert_term( $name, $taxonomy );\n\t\t}\n\t\t$term_id = (int) ( is_array( $term ) ? $term['term_id'] : $term );\n\t\tif ( '' !== $hex ) {\n\t\t\tupdate_term_meta( $term_id, 'cartessia_swatch_color', $hex );\n\t\t}\n\t\t$cartessia_tax[ $slug ]['terms'][ $name ] = $term_id;\n\t}\n}\ndelete_transient( 'wc_attribute_taxonomies' );\n\n/**\n * Attach an image from the demo media folder to a post.\n *\n * @param string $file    Filename inside the media folder written by the blueprint.\n * @param int    $post_id Parent post.\n * @return int Attachment ID, or 0.\n */\nfunction cartessia_demo_image( $file, $post_id ) {\n\t$path = '/wordpress/wp-content/uploads/cartessia-demo/' . $file;\n\tif ( ! file_exists( $path ) ) {\n\t\treturn 0;\n\t}\n\trequire_once ABSPATH . 'wp-admin/includes/image.php';\n\t$attachment_id = wp_insert_attachment(\n\t\tarray(\n\t\t\t'post_mime_type' => 'image/png',\n\t\t\t'post_title'     => preg_replace( '/\\.[^.]+$/', '', $file ),\n\t\t\t'post_status'    => 'inherit',\n\t\t),\n\t\t$path,\n\t\t$post_id\n\t);\n\tif ( $attachment_id && ! is_wp_error( $attachment_id ) ) {\n\t\twp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $path ) );\n\t\treturn (int) $attachment_id;\n\t}\n\treturn 0;\n}\n\n// Variable product: colour + size swatches, Quick View, Wishlist.\n$tee = new WC_Product_Variable();\n$tee->set_name( 'Aurora Knit Tee' );\n$tee->set_status( 'publish' );\n$tee->set_short_description( 'Heavyweight organic cotton with a relaxed fit. Choose a colour and size using only your keyboard.' );\n$tee->set_description( 'A soft, heavyweight tee in organic cotton. Every swatch on this page is a real radio button: Tab to the group, use the arrow keys to choose, and your screen reader announces the selection.' );\n$tee_attributes = array();\nforeach ( array( 'color', 'size' ) as $position => $slug ) {\n\t$attribute = new WC_Product_Attribute();\n\t$attribute->set_id( $cartessia_tax[ $slug ]['id'] );\n\t$attribute->set_name( $cartessia_tax[ $slug ]['taxonomy'] );\n\t$attribute->set_options( array_values( $cartessia_tax[ $slug ]['terms'] ) );\n\t$attribute->set_position( $position );\n\t$attribute->set_visible( true );\n\t$attribute->set_variation( true );\n\t$tee_attributes[] = $attribute;\n}\n$tee->set_attributes( $tee_attributes );\n$tee_id = $tee->save();\n\n$tee_images = array();\nforeach ( $cartessia_tax['color']['terms'] as $color_name => $color_id ) {\n\t$tee_images[ $color_name ] = cartessia_demo_image( 'tee-' . strtolower( $color_name ) . '.png', $tee_id );\n\tforeach ( $cartessia_tax['size']['terms'] as $size_name => $size_id ) {\n\t\t$variation = new WC_Product_Variation();\n\t\t$variation->set_parent_id( $tee_id );\n\t\t$variation->set_attributes(\n\t\t\tarray(\n\t\t\t\t'pa_color' => get_term( $color_id )->slug,\n\t\t\t\t'pa_size'  => get_term( $size_id )->slug,\n\t\t\t)\n\t\t);\n\t\t$variation->set_regular_price( '64' );\n\t\t$variation->set_sale_price( '49' );\n\t\t$variation->set_stock_status( 'instock' );\n\t\tif ( $tee_images[ $color_name ] ) {\n\t\t\t$variation->set_image_id( $tee_images[ $color_name ] );\n\t\t}\n\t\t$variation->save();\n\t}\n}\n$tee = wc_get_product( $tee_id );\nif ( ! empty( $tee_images['Sky'] ) ) {\n\t$tee->set_image_id( $tee_images['Sky'] );\n\t$tee->set_gallery_image_ids( array_values( array_filter( array( $tee_images['Black'], $tee_images['Sand'] ) ) ) );\n}\n$tee->save();\nWC_Product_Variable::sync( $tee_id );\n\n// Simple product for the Live Product Customizer.\n$mug = new WC_Product_Simple();\n$mug->set_name( 'Engraved Stoneware Mug' );\n$mug->set_status( 'publish' );\n$mug->set_regular_price( '20' );\n$mug->set_short_description( 'Hand-glazed stoneware, engraved with your own words.' );\n$mug_id = $mug->save();\n$mug_image = cartessia_demo_image( 'mug.png', $mug_id );\nif ( $mug_image ) {\n\t$mug->set_image_id( $mug_image );\n\t$mug->save();\n}\n\n// Simple product for the Delivery Date Picker.\n$bouquet = new WC_Product_Simple();\n$bouquet->set_name( 'Wildflower Bouquet' );\n$bouquet->set_status( 'publish' );\n$bouquet->set_regular_price( '38' );\n$bouquet->set_short_description( 'Seasonal stems, hand-tied and delivered on the day you choose.' );\n$bouquet_id = $bouquet->save();\n$bouquet_image = cartessia_demo_image( 'bouquet.png', $bouquet_id );\nif ( $bouquet_image ) {\n\t$bouquet->set_image_id( $bouquet_image );\n\t$bouquet->save();\n}\n\n// The showcase page: every block, with keyboard instructions.\n$customizer = wp_json_encode(\n\tarray(\n\t\t'productId'       => $mug_id,\n\t\t'textLabel'       => 'Engraving',\n\t\t'textPlaceholder' => 'Up to 30 characters',\n\t\t'textPrice'       => 4,\n\t\t'textMaxLength'   => 30,\n\t\t'optionsEnabled'  => true,\n\t\t'optionsLabel'    => 'Gift options',\n\t\t'options'         => array(\n\t\t\tarray(\n\t\t\t\t'label' => 'Gift wrap',\n\t\t\t\t'price' => 6,\n\t\t\t),\n\t\t\tarray(\n\t\t\t\t'label' => 'Gift box',\n\t\t\t\t'price' => 12,\n\t\t\t),\n\t\t),\n\t)\n);\n\n$content = '<!-- wp:paragraph --><p>Every block on this page is the real Cartessia plugin running on WooCommerce. Try it without a mouse: <strong>Tab</strong> moves between controls, the <strong>arrow keys</strong> choose, and <strong>Enter</strong> or <strong>Space</strong> acts. Turn on a screen reader to hear each change announced.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Variation Swatches</h2><!-- /wp:heading -->'\n\t. '<!-- wp:paragraph --><p>Colour and size as accessible radio groups. They also replace the dropdowns on the <a href=\"' . esc_url( get_permalink( $tee_id ) ) . '\">product page</a> automatically.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:cartessia/swatches {\"productId\":' . $tee_id . '} /-->'\n\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Quick View</h2><!-- /wp:heading -->'\n\t. '<!-- wp:paragraph --><p>Opens in a native dialog. Focus moves in, Escape closes it, and focus returns to the button.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:cartessia/quick-view {\"productId\":' . $tee_id . '} /-->'\n\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Live Product Customizer</h2><!-- /wp:heading -->'\n\t. '<!-- wp:paragraph --><p>Add engraving and gift options. The total updates and is announced each time it changes.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:cartessia/customizer ' . $customizer . ' /-->'\n\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Delivery Date Picker</h2><!-- /wp:heading -->'\n\t. '<!-- wp:paragraph --><p>A calendar you can operate from the keyboard. Sundays and dates inside the two-day lead time are unavailable, and say so.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:cartessia/delivery-date {\"productId\":' . $bouquet_id . ',\"preset\":\"inline\"} /-->'\n\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Wishlist</h2><!-- /wp:heading -->'\n\t. '<!-- wp:paragraph --><p>The button tells assistive technology whether the product is saved. Saved items appear below.</p><!-- /wp:paragraph -->'\n\t. '<!-- wp:cartessia/wishlist {\"productId\":' . $tee_id . ',\"preset\":\"text\"} /-->'\n\t. '<!-- wp:cartessia/wishlist {\"productId\":' . $mug_id . ',\"preset\":\"text\"} /-->'\n\t. '<!-- wp:cartessia/wishlist-items /-->';\n\n$page_id = wp_insert_post(\n\tarray(\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => 'Cartessia demo',\n\t\t'post_name'    => 'cartessia-demo',\n\t\t'post_content' => $content,\n\t)\n);\n\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $page_id );\nflush_rewrite_rules();\n"
+			"code": "<?php require '/wordpress/wp-load.php'; cartessia_demo_build( true );"
 		}
 	]
 }

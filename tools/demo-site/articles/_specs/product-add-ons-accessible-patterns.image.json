@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Accessible product add-ons","highlight":"engraving and gift options","out":"../product-add-ons-accessible-patterns.png",
+ "visual":{"type":"checklist","items":["A label tied to every field",{"text":"Placeholder is only a hint","state":"warn"},"Related choices grouped",{"text":"Price in the option's name","focus":true},"New total announced"]}}

@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"An overlay won't protect","highlight":"your store","out":"../accessibility-overlays-wont-protect-your-store.png",
+ "visual":{"type":"compare","columns":["Overlay","Fixed markup"],"rows":[["Works without a script","no","yes"],["Respects screen-reader settings","no","yes"],["Reaches checkout iframes","no","yes"],["Fixes the source","no","yes"]]}}

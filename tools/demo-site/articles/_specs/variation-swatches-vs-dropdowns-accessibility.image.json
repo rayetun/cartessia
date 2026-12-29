@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Swatches or dropdowns?","highlight":"which works for every shopper","out":"../variation-swatches-vs-dropdowns-accessibility.png",
+ "visual":{"type":"compare","columns":["Dropdown","Swatch, built right"],"rows":[["Reachable with Tab","yes","yes"],["A name for every option","yes","yes"],["Options visible at a glance","no","yes"],["Choice announced","no","yes"]]}}

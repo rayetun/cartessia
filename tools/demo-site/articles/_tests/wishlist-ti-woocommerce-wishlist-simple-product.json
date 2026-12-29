@@ -1,0 +1,259 @@
+{
+  "label": "wishlist-ti-woocommerce-wishlist-simple-product",
+  "plugin": {
+    "name": "TI WooCommerce Wishlist",
+    "slug": "ti-woocommerce-wishlist",
+    "version": "2.15.1"
+  },
+  "kind": "wishlist",
+  "url": "http://pinspot-dev.local/product/ablecart-engraved-mug/",
+  "tested_at": "2026-12-29T06:05:45.827Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Extra run on a simple product (633), because on the variable product TI asks for a variation first with a browser alert(). Default settings, logged-out guest. Region limited to the main product summary.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/css/webfont.min.css?ver=2.15.1",
+          "type": "link",
+          "decoded_bytes": 3320,
+          "transfer_bytes": 1168
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/css/public.min.css?ver=2.15.1",
+          "type": "link",
+          "decoded_bytes": 32946,
+          "transfer_bytes": 6043
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/js/public.js?ver=2.15.1",
+          "type": "script",
+          "decoded_bytes": 93844,
+          "transfer_bytes": 20399,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/ti-woocommerce-wishlist/assets/fonts/tinvwl-webfont.woff2?ver=xu2uyi",
+          "type": "css",
+          "decoded_bytes": 4404,
+          "transfer_bytes": 4704
+        }
+      ],
+      "plugin_js_decoded_bytes": 93844,
+      "plugin_css_decoded_bytes": 36266,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 21
+    },
+    "axe_initial": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "tab_walk": {
+      "total_stops": 31,
+      "region_stops": [
+        {
+          "idx": 10,
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+          "tag": "a",
+          "role": "button",
+          "tabindex": "0",
+          "text": "Add to Wishlist",
+          "title": null,
+          "ariaLabel": "Add to Wishlist",
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 1,
+        "controls_reached_by_tab": 1,
+        "region_tab_stops": 1,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".summary .tinv-wraper",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".summary .tinvwl_add_to_wishlist_button",
+        "tree": {
+          "role": "button",
+          "name": "Add to Wishlist",
+          "pressed": false
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div#tinvwl-live-region",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_toggle": {
+      "reached": {
+        "tabs": 11,
+        "el": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after"
+      },
+      "tree_before": [
+        {
+          "selector": ".summary .tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".summary .tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "url_after": "http://pinspot-dev.local/product/ablecart-engraved-mug/",
+      "navigated": false,
+      "focus_after": "a.tinvwl_add_to_wishlist_button.tinvwl-icon-heart.tinvwl-position-after",
+      "dialogs_open": [],
+      "announcements": {
+        "live": [],
+        "visualOnly": []
+      },
+      "tree_after": [
+        {
+          "selector": ".summary .tinv-wraper",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".summary .tinvwl_add_to_wishlist_button",
+          "tree": {
+            "role": "button",
+            "name": "Add to Wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "after_mouse_click": {
+        "tree": [
+          {
+            "selector": ".summary .tinv-wraper",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".summary .tinvwl_add_to_wishlist_button",
+            "tree": {
+              "role": "button",
+              "name": "Add to Wishlist",
+              "pressed": false
+            }
+          }
+        ],
+        "announcements": {
+          "live": [],
+          "visualOnly": []
+        }
+      }
+    },
+    "popup_escape": {
+      "popup_visible_before": false,
+      "popup_visible_after_escape": false,
+      "focus_after": "body"
+    },
+    "axe_after_toggle": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ],
+  "js_dialogs": [
+    {
+      "type": "alert",
+      "message": "Unable to update wishlist. Please try again."
+    }
+  ],
+  "load_ms": 30133
+}

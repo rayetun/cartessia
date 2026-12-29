@@ -1,0 +1,363 @@
+{
+  "label": "wishlist-cartessia",
+  "plugin": {
+    "slug": "cartessia",
+    "name": "Cartessia",
+    "version": "1.0.0"
+  },
+  "kind": "wishlist",
+  "url": "http://pinspot-dev.local/ablecart-demo/",
+  "tested_at": "2026-12-29T05:15:42.760Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Cartessia 1.0.0 from wordpress.org (folder cartessia-100), blocks on the demo page (page 613), default presets unless noted. Wishlist block (heart preset) for product 609, logged-out guest (localStorage). Second run. In the first run (same day, page load 217 s on an overloaded machine) Enter on the heart button produced no state change; on this run it worked. We treat the first result as the button being pressed before the Interactivity API script had hydrated.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3508,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3200,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+          "type": "script",
+          "decoded_bytes": 1717,
+          "transfer_bytes": 1069,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+          "type": "script",
+          "decoded_bytes": 3475,
+          "transfer_bytes": 1700,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+          "type": "script",
+          "decoded_bytes": 2455,
+          "transfer_bytes": 1485,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+          "type": "script",
+          "decoded_bytes": 8374,
+          "transfer_bytes": 3023,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+          "type": "script",
+          "decoded_bytes": 1357,
+          "transfer_bytes": 895,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53",
+          "type": "script",
+          "decoded_bytes": 3098,
+          "transfer_bytes": 1535,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        }
+      ],
+      "plugin_js_decoded_bytes": 20476,
+      "plugin_css_decoded_bytes": 6708,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [
+        "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+        "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+        "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+        "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53"
+      ],
+      "total_script_tags": 21
+    },
+    "axe_initial": [],
+    "tab_walk": {
+      "total_stops": 14,
+      "region_stops": [
+        {
+          "idx": 11,
+          "el": "button.cartessia-wl.is-preset-heart.wp-block-cartessia-wishlist",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(170, 94, 152)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 12,
+          "el": "button.cartessia-wl.is-preset-outline.wp-block-cartessia-wishlist",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(204, 51, 102)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 13,
+          "el": "button.cartessia-wl.is-preset-text.wp-block-cartessia-wishlist",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "border",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(185, 78, 132)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "button.cartessia-wl.is-preset-heart.wp-block-cartessia-wishlist",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to wishlist",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.cartessia-wl.is-preset-outline.wp-block-cartessia-wishlist",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to wishlist",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.cartessia-wl.is-preset-text.wp-block-cartessia-wishlist",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to wishlist",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 3,
+        "controls_reached_by_tab": 3,
+        "region_tab_stops": 3,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".wp-block-cartessia-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".wp-block-cartessia-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to wishlist",
+          "pressed": false
+        }
+      },
+      {
+        "selector": ".wp-block-cartessia-wishlist",
+        "tree": {
+          "role": "button",
+          "name": "Add to wishlist",
+          "pressed": false
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "p.cartessia-dp__chosen",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-dp__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-wl-items__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_toggle": {
+      "reached": {
+        "tabs": 12,
+        "el": "button.cartessia-wl.is-preset-heart.wp-block-cartessia-wishlist"
+      },
+      "tree_before": [
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist",
+            "pressed": false
+          }
+        },
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "url_after": "http://pinspot-dev.local/ablecart-demo/",
+      "navigated": false,
+      "focus_after": "button.cartessia-wl.is-preset-heart.wp-block-cartessia-wishlist",
+      "dialogs_open": [],
+      "announcements": {
+        "live": [],
+        "visualOnly": [
+          {
+            "t": 1798521427231,
+            "tag": "li",
+            "cls": "cartessia-wl-items__card",
+            "text": "AbleCart Demo Tee $25.00 Remove"
+          }
+        ]
+      },
+      "tree_after": [
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Remove from wishlist",
+            "pressed": true
+          }
+        },
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Remove from wishlist",
+            "pressed": true
+          }
+        },
+        {
+          "selector": ".wp-block-cartessia-wishlist",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist",
+            "pressed": false
+          }
+        }
+      ],
+      "after_mouse_click": {
+        "tree": [
+          {
+            "selector": ".wp-block-cartessia-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".wp-block-cartessia-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to wishlist",
+              "pressed": false
+            }
+          },
+          {
+            "selector": ".wp-block-cartessia-wishlist",
+            "tree": {
+              "role": "button",
+              "name": "Add to wishlist",
+              "pressed": false
+            }
+          }
+        ],
+        "announcements": {
+          "live": [],
+          "visualOnly": []
+        }
+      }
+    },
+    "axe_after_toggle": []
+  },
+  "console_errors": [],
+  "load_ms": 23813
+}

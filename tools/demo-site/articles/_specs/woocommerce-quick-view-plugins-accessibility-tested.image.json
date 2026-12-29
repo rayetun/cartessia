@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Quick view plugins compared","highlight":"keyboard, focus, screen readers","out":"../woocommerce-quick-view-plugins-accessibility-tested.png",
+ "visual":{"type":"compare","columns":["WPC","YITH","Cartessia"],"rows":[["Exposed as a dialog","no","no","yes"],["Tab stays inside","yes","no","yes"],["Escape closes","yes","no","yes"],["Focus returns","yes","no","yes"]]}}

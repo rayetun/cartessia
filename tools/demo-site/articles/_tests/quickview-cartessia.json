@@ -1,0 +1,328 @@
+{
+  "label": "quickview-cartessia",
+  "plugin": {
+    "slug": "cartessia",
+    "name": "Cartessia",
+    "version": "1.0.0"
+  },
+  "kind": "quickview",
+  "url": "http://pinspot-dev.local/ablecart-demo/",
+  "tested_at": "2026-12-29T06:29:13.326Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Cartessia 1.0.0 from wordpress.org (folder cartessia-100), blocks on the demo page (page 613), default presets unless noted. Quick View block for the variable tee (609).",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3508,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3200,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+          "type": "script",
+          "decoded_bytes": 1717,
+          "transfer_bytes": 1069,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+          "type": "script",
+          "decoded_bytes": 3475,
+          "transfer_bytes": 1700,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+          "type": "script",
+          "decoded_bytes": 2455,
+          "transfer_bytes": 1485,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+          "type": "script",
+          "decoded_bytes": 8374,
+          "transfer_bytes": 3023,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+          "type": "script",
+          "decoded_bytes": 1357,
+          "transfer_bytes": 895,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53",
+          "type": "script",
+          "decoded_bytes": 3098,
+          "transfer_bytes": 1535,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        }
+      ],
+      "plugin_js_decoded_bytes": 20476,
+      "plugin_css_decoded_bytes": 6708,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [
+        "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+        "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+        "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+        "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53"
+      ],
+      "total_script_tags": 21
+    },
+    "axe_initial": [],
+    "tab_walk": {
+      "total_stops": 14,
+      "all_stops": [
+        "a.np-bar__cta",
+        "button.np-bar__close",
+        "a.skip-link.screen-reader-text",
+        "a",
+        "button.cartessia-swatch.cartessia-swatch--visual",
+        "button.cartessia-qv__trigger",
+        "input#cartessia-cz-4-text.cartessia-cz__text",
+        "button.cartessia-cz__option",
+        "button.cartessia-cz__add",
+        "button.cartessia-dp__toggle",
+        "button.cartessia-dp__add",
+        "button.cartessia-wl.is-preset-heart.wp-block-cartessia-wishlist",
+        "button.cartessia-wl.is-preset-outline.wp-block-cartessia-wishlist",
+        "button.cartessia-wl.is-preset-text.wp-block-cartessia-wishlist"
+      ],
+      "region_stops": [
+        {
+          "idx": 5,
+          "el": "button.cartessia-qv__trigger",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(187, 76, 130)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "button.cartessia-qv__trigger",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Quick view",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 1,
+        "controls_reached_by_tab": 1,
+        "region_tab_stops": 1,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".cartessia-qv__trigger",
+        "tree": {
+          "role": "button",
+          "name": "Quick view"
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "p.cartessia-dp__chosen",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-dp__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-wl-items__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "dialog": {
+      "reached": {
+        "tabs": 6,
+        "el": "button.cartessia-qv__trigger"
+      },
+      "opened_with": "keyboard Enter",
+      "trigger": "button.cartessia-qv__trigger",
+      "open_ms": 4544,
+      "dialog": {
+        "el": "dialog.cartessia-qv__dialog",
+        "role_el": "dialog.cartessia-qv__dialog",
+        "tag": "dialog",
+        "role": null,
+        "aria_modal": null,
+        "labelledby": "cartessia-qv-2-title",
+        "label": null,
+        "native_modal": true,
+        "focus_inside": true,
+        "focus": "button.cartessia-qv__close"
+      },
+      "dialog_tree": [
+        {
+          "selector": "dialog.cartessia-qv__dialog",
+          "tree": {
+            "role": "dialog",
+            "name": "AbleCart Demo Tee",
+            "modal": true,
+            "children": [
+              {
+                "role": "button",
+                "name": "Close"
+              },
+              {
+                "role": "image",
+                "name": "Placeholder"
+              },
+              {
+                "role": "heading",
+                "name": "AbleCart Demo Tee",
+                "level": 2
+              },
+              {
+                "role": "StaticText",
+                "name": "$"
+              },
+              {
+                "role": "StaticText",
+                "name": "25.00"
+              },
+              {
+                "role": "StaticText",
+                "name": "Color"
+              },
+              {
+                "role": "radio",
+                "name": "Black",
+                "checked": false
+              },
+              {
+                "role": "radio",
+                "name": "Sky",
+                "checked": false
+              },
+              {
+                "role": "radio",
+                "name": "Sand",
+                "checked": false
+              },
+              {
+                "role": "status"
+              },
+              {
+                "role": "button",
+                "name": "Add to cart"
+              },
+              {
+                "role": "link",
+                "name": "View full details",
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "View full details"
+                  }
+                ]
+              },
+              {
+                "role": "status",
+                "children": [
+                  {
+                    "role": "StaticText",
+                    "name": "Product loaded."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tab_40": {
+        "inside": 32,
+        "outside": 8,
+        "first_outside": {
+          "el": "body",
+          "inside": false
+        },
+        "distinct_inside": [
+          "button.cartessia-swatch.cartessia-swatch--visual",
+          "button.cartessia-qv__add",
+          "a.cartessia-qv__view",
+          "button.cartessia-qv__close"
+        ],
+        "distinct_outside": [
+          "body"
+        ]
+      },
+      "axe_dialog_open": [],
+      "after_escape": {
+        "dialog_visible": false,
+        "focus": "button.cartessia-qv__trigger",
+        "focus_on_trigger": true
+      }
+    }
+  },
+  "console_errors": [],
+  "js_dialogs": [],
+  "load_ms": 15871
+}

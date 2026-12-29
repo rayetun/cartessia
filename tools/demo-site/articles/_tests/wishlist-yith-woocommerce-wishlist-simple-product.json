@@ -1,0 +1,325 @@
+{
+  "label": "wishlist-yith-woocommerce-wishlist-simple-product",
+  "plugin": {
+    "name": "YITH WooCommerce Wishlist",
+    "slug": "yith-woocommerce-wishlist",
+    "version": "4.22.1"
+  },
+  "kind": "wishlist",
+  "url": "http://pinspot-dev.local/product/ablecart-engraved-mug/",
+  "tested_at": "2026-12-29T06:07:30.176Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Extra run on a simple product (633), to match the extra TI run. Default settings, logged-out guest. Region limited to the main product summary.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/css/frontend/add-to-wishlist.css?ver=4.22.1",
+          "type": "link",
+          "decoded_bytes": 20290,
+          "transfer_bytes": 3601
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/css/jquery.selectBox.css?ver=1.2.0",
+          "type": "link",
+          "decoded_bytes": 2834,
+          "transfer_bytes": 1235
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/css/style.css?ver=4.22.1",
+          "type": "link",
+          "decoded_bytes": 41200,
+          "transfer_bytes": 6975
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/plugin-fw/dist/lapilli-ui/date/index.js?ver=32c05af4e57752437ba1",
+          "type": "script",
+          "decoded_bytes": 28950,
+          "transfer_bytes": 7802,
+          "mentions_jquery": false,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/plugin-fw/dist/lapilli-ui/styles/index.js?ver=8c145026312152c9b03e",
+          "type": "script",
+          "decoded_bytes": 48970,
+          "transfer_bytes": 17514,
+          "mentions_jquery": false,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/plugin-fw/dist/lapilli-ui/components/index.js?ver=3e7f763be9f88f937a0c",
+          "type": "script",
+          "decoded_bytes": 139067,
+          "transfer_bytes": 35294,
+          "mentions_jquery": false,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/js/unminified/add-to-wishlist-gutenberg.js?ver=4.22.1",
+          "type": "script",
+          "decoded_bytes": 310,
+          "transfer_bytes": 520,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/js/dist/components/add-to-wishlist/index.js?ver=74f63692d5dd73780ee4",
+          "type": "script",
+          "decoded_bytes": 549227,
+          "transfer_bytes": 101663,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/js/jquery.selectBox.min.js?ver=1.2.0",
+          "type": "script",
+          "decoded_bytes": 14919,
+          "transfer_bytes": 4102,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        },
+        {
+          "url": "/wp-content/plugins/yith-woocommerce-wishlist/assets/js/unminified/jquery.yith-wcwl.js?ver=4.22.1",
+          "type": "script",
+          "decoded_bytes": 49579,
+          "transfer_bytes": 11048,
+          "mentions_jquery": true,
+          "uses_interactivity_api": false
+        }
+      ],
+      "plugin_js_decoded_bytes": 831022,
+      "plugin_css_decoded_bytes": 64324,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [],
+      "total_script_tags": 42
+    },
+    "axe_initial": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "tags": [
+          "wcag2aa",
+          "wcag143"
+        ],
+        "nodes": [
+          {
+            "target": ".onsale",
+            "html": "<span class=\"onsale\">Sale!</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #ffffff, background color: #958e09, font size: 10.3pt (13.712px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "del > .woocommerce-Price-amount.amount > bdi",
+            "html": "<bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">$</span>20.00</bdi>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.25 (foreground color: #b5b053, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "tab_walk": {
+      "total_stops": 27,
+      "region_stops": [
+        {
+          "idx": 10,
+          "el": "button.yith-wcwl-add-to-wishlist-button.yith-wcwl-add-to-wishlist-button--custom-button.yith-wcwl-add-to-wishlist-button",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(228, 236, 250)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "button.yith-wcwl-add-to-wishlist-button.yith-wcwl-add-to-wishlist-button--custom-button.yith-wcwl-add-to-wishlist-button",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to wishlist",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 1,
+        "controls_reached_by_tab": 1,
+        "region_tab_stops": 1,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".summary .yith-add-to-wishlist-button-block",
+        "tree": {
+          "role": "button",
+          "name": "Add to wishlist"
+        }
+      },
+      {
+        "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+        "tree": {
+          "role": "button",
+          "name": "Add to wishlist"
+        }
+      },
+      {
+        "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+        "tree": null
+      },
+      {
+        "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+        "tree": null
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_toggle": {
+      "reached": {
+        "tabs": 11,
+        "el": "button.yith-wcwl-add-to-wishlist-button.yith-wcwl-add-to-wishlist-button--custom-button.yith-wcwl-add-to-wishlist-button"
+      },
+      "tree_before": [
+        {
+          "selector": ".summary .yith-add-to-wishlist-button-block",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist"
+          }
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": {
+            "role": "button",
+            "name": "Add to wishlist"
+          }
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": null
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": null
+        }
+      ],
+      "url_after": "http://pinspot-dev.local/product/ablecart-engraved-mug/",
+      "navigated": false,
+      "focus_after": "body",
+      "dialogs_open": [],
+      "announcements": {
+        "live": [],
+        "visualOnly": [
+          {
+            "t": 1798524485929,
+            "tag": "button",
+            "cls": "yith-wcwl-add-to-wishlist-button yith-wcwl-add-to-wishlist-button--custom-button",
+            "text": "Add to wishlist"
+          },
+          {
+            "t": 1798524488051,
+            "tag": "a",
+            "cls": "yith-wcwl-add-to-wishlist-button-anchor-wrapper",
+            "text": "Remove from list"
+          },
+          {
+            "t": 1798524488073,
+            "tag": "button",
+            "cls": "yith-wcwl-add-to-wishlist-button yith-wcwl-add-to-wishlist-button--custom-button",
+            "text": "Remove from list"
+          },
+          {
+            "t": 1798524488073,
+            "tag": "div",
+            "cls": "yith-wcwl-add-to-wishlist__feedback yith-wcwl-add-to-wishlist__feedback--product",
+            "text": "\"AbleCart Engraved Mug\" has been added to your \"\" list!"
+          },
+          {
+            "t": 1798524491062,
+            "tag": "button",
+            "cls": "yith-wcwl-add-to-wishlist-button yith-wcwl-add-to-wishlist-button--custom-button",
+            "text": "Remove from list"
+          }
+        ]
+      },
+      "tree_after": [
+        {
+          "selector": ".summary .yith-add-to-wishlist-button-block",
+          "tree": {
+            "role": "link",
+            "name": "Remove from list",
+            "children": [
+              {
+                "role": "button",
+                "name": "Remove from list"
+              }
+            ]
+          }
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": {
+            "role": "link",
+            "name": "Remove from list",
+            "children": [
+              {
+                "role": "button",
+                "name": "Remove from list"
+              }
+            ]
+          }
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": {
+            "role": "button",
+            "name": "Remove from list"
+          }
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": null
+        },
+        {
+          "selector": ".summary [class*=yith-wcwl-add-to-wishlist]",
+          "tree": null
+        }
+      ],
+      "after_mouse_click": {
+        "tree": [],
+        "announcements": {
+          "live": [],
+          "visualOnly": []
+        }
+      }
+    },
+    "popup_escape": {
+      "error": "undefined is not a function\nArray.find (<anonymous>)"
+    },
+    "axe_after_toggle": []
+  },
+  "console_errors": [
+    "Warning: %s: Support for defaultProps will be removed from function components in a future major release. Use JavaScript default parameters instead.%s HeartOutline \n    at HeartOutline\n    at div\n    at Icon (http://pinspot-dev.local/wp-content/plugins/yith-woocommerce-wishlist/assets/js/dist/compon",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Warning: %s: Support for defaultProps will be removed from function components in a future major release. Use JavaScript default parameters instead.%s Heart \n    at Heart\n    at div\n    at Icon (http://pinspot-dev.local/wp-content/plugins/yith-woocommerce-wishlist/assets/js/dist/components/add-to-wi"
+  ],
+  "js_dialogs": [],
+  "load_ms": 29100
+}

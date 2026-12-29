@@ -7,3 +7,6 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+tools/demo-site/cartessia-demo.zip
+tools/demo-site/articles/_tests/shots/
+tools/demo-site/articles/*.png

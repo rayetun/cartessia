@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Test a product page","highlight":"with only a keyboard","out":"../keyboard-test-woocommerce-product-page.png",
+ "visual":{"type":"checklist","items":["See where focus is",{"text":"Choose a variation","focus":true},"Open and close quick view","Save to the wishlist",{"text":"Add to cart","state":"todo"}]}}

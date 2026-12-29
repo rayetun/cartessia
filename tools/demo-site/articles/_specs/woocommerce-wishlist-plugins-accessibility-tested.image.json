@@ -1,0 +1,2 @@
+{"template":"cover","theme":"cartessia","title":"Wishlist plugins compared","highlight":"tested with a keyboard","out":"../woocommerce-wishlist-plugins-accessibility-tested.png",
+ "visual":{"type":"compare","columns":["YITH","TI","Cartessia"],"rows":[["Reachable with Tab","yes","yes","yes"],["Saved state exposed","no","yes","yes"],["Focus kept after saving","no","n/a","yes"]]}}

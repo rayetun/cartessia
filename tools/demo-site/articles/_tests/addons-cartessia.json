@@ -1,0 +1,377 @@
+{
+  "label": "addons-cartessia",
+  "plugin": {
+    "slug": "cartessia",
+    "name": "Cartessia",
+    "version": "1.0.0"
+  },
+  "kind": "addons",
+  "url": "http://pinspot-dev.local/ablecart-demo/",
+  "tested_at": "2026-12-29T05:12:59.367Z",
+  "tool": {
+    "axe_core": "4.14.1",
+    "browser": "Edg/159.0.4402.78",
+    "viewport": "1280x900"
+  },
+  "notes": "Cartessia 1.0.0 from wordpress.org (folder cartessia-100), blocks on the demo page (page 613), default presets unless noted. Customizer block: engraving text (+3) and two gift-wrap checkboxes (+4, +8), product 633.",
+  "steps": {
+    "assets": {
+      "plugin_files": [
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3508,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/style-index.css?ver=1798519561",
+          "type": "link",
+          "decoded_bytes": 3200,
+          "transfer_bytes": 1298
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+          "type": "script",
+          "decoded_bytes": 1717,
+          "transfer_bytes": 1069,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+          "type": "script",
+          "decoded_bytes": 3475,
+          "transfer_bytes": 1700,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+          "type": "script",
+          "decoded_bytes": 2455,
+          "transfer_bytes": 1485,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+          "type": "script",
+          "decoded_bytes": 8374,
+          "transfer_bytes": 3023,
+          "mentions_jquery": true,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+          "type": "script",
+          "decoded_bytes": 1357,
+          "transfer_bytes": 895,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        },
+        {
+          "url": "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53",
+          "type": "script",
+          "decoded_bytes": 3098,
+          "transfer_bytes": 1535,
+          "mentions_jquery": false,
+          "uses_interactivity_api": true
+        }
+      ],
+      "plugin_js_decoded_bytes": 20476,
+      "plugin_css_decoded_bytes": 6708,
+      "jquery_on_page": true,
+      "jquery_version": "3.7.1",
+      "script_modules": [
+        "/wp-content/plugins/cartessia-100/build/blocks/swatches/view.js?ver=91c33d4406d701518ebd",
+        "/wp-content/plugins/cartessia-100/build/blocks/quick-view/view.js?ver=b423c77d26d1070080c0",
+        "/wp-content/plugins/cartessia-100/build/blocks/customizer/view.js?ver=8fc64e20a0e8a2f49927",
+        "/wp-content/plugins/cartessia-100/build/blocks/delivery-date/view.js?ver=baec937c158a2e5539ba",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist/view.js?ver=406e28981bb55907bb6d",
+        "/wp-content/plugins/cartessia-100/build/blocks/wishlist-items/view.js?ver=30e177d34d8e4347bf53"
+      ],
+      "total_script_tags": 21
+    },
+    "axe_initial": [],
+    "tab_walk": {
+      "total_stops": 14,
+      "region_stops": [
+        {
+          "idx": 6,
+          "el": "input#cartessia-cz-4-text.cartessia-cz__text",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 7,
+          "el": "button.cartessia-cz__option",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "border",
+              "bg",
+              "color"
+            ],
+            "outlineWhenFocused": "3px solid rgb(11, 87, 208)",
+            "visibleChange": true
+          }
+        },
+        {
+          "idx": 8,
+          "el": "button.cartessia-cz__add",
+          "inRegion": true,
+          "visible": true,
+          "focusIndicator": {
+            "changed": [
+              "outline",
+              "boxShadow",
+              "bg"
+            ],
+            "outlineWhenFocused": "3px solid rgb(228, 237, 250)",
+            "visibleChange": true
+          }
+        }
+      ],
+      "region_controls": [
+        {
+          "el": "input#cartessia-cz-4-text.cartessia-cz__text",
+          "tag": "input",
+          "role": null,
+          "tabindex": null,
+          "text": "",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.cartessia-cz__option",
+          "tag": "button",
+          "role": "radio",
+          "tabindex": "0",
+          "text": "None",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        },
+        {
+          "el": "button.cartessia-cz__option",
+          "tag": "button",
+          "role": "radio",
+          "tabindex": "-1",
+          "text": "Standard gift wrap\n(+$4.00)",
+          "title": null,
+          "ariaLabel": null,
+          "reached": false
+        },
+        {
+          "el": "button.cartessia-cz__option",
+          "tag": "button",
+          "role": "radio",
+          "tabindex": "-1",
+          "text": "Premium gift wrap\n(+$8.00)",
+          "title": null,
+          "ariaLabel": null,
+          "reached": false
+        },
+        {
+          "el": "button.cartessia-cz__add",
+          "tag": "button",
+          "role": null,
+          "tabindex": null,
+          "text": "Add to cart",
+          "title": null,
+          "ariaLabel": null,
+          "reached": true
+        }
+      ],
+      "summary": {
+        "controls_found": 5,
+        "controls_reached_by_tab": 3,
+        "region_tab_stops": 3,
+        "region_stops_without_visible_focus_change": 0
+      }
+    },
+    "accessibility_tree": [
+      {
+        "selector": ".wp-block-cartessia-customizer",
+        "tree": {
+          "role": "none",
+          "children": [
+            {
+              "role": "StaticText",
+              "name": "Engraving text "
+            },
+            {
+              "role": "StaticText",
+              "name": "(+"
+            },
+            {
+              "role": "StaticText",
+              "name": "$"
+            },
+            {
+              "role": "StaticText",
+              "name": "3.00"
+            },
+            {
+              "role": "StaticText",
+              "name": ")"
+            },
+            {
+              "role": "textbox",
+              "name": "Engraving text (+$3.00)"
+            },
+            {
+              "role": "StaticText",
+              "name": "Gift wrap"
+            },
+            {
+              "role": "radio",
+              "name": "None",
+              "checked": true
+            },
+            {
+              "role": "radio",
+              "name": "Standard gift wrap (+$4.00)",
+              "checked": false
+            },
+            {
+              "role": "radio",
+              "name": "Premium gift wrap (+$8.00)",
+              "checked": false
+            },
+            {
+              "role": "StaticText",
+              "name": "Total:"
+            },
+            {
+              "role": "StaticText",
+              "name": "$14.00"
+            },
+            {
+              "role": "button",
+              "name": "Add to cart"
+            },
+            {
+              "role": "status"
+            }
+          ]
+        }
+      }
+    ],
+    "live_regions_present": [
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "p.cartessia-dp__chosen",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-dp__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.cartessia-wl-items__announce.screen-reader-text",
+        "live": "polite",
+        "role": "status"
+      },
+      {
+        "el": "div.widget_shopping_cart_live_region.screen-reader-text",
+        "live": null,
+        "role": "status"
+      }
+    ],
+    "keyboard_use": {
+      "reached": {
+        "tabs": 7,
+        "el": "input#cartessia-cz-4-text.cartessia-cz__text"
+      },
+      "sequence": [
+        {
+          "focus": "input#cartessia-cz-4-text.cartessia-cz__text",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "a",
+          "key": "KeyA"
+        },
+        {
+          "focus": "button.cartessia-cz__option",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "a",
+          "key": "Tab"
+        },
+        {
+          "focus": "button.cartessia-cz__option",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "a",
+          "key": "Space"
+        },
+        {
+          "focus": "button.cartessia-cz__add",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "a",
+          "key": "Tab"
+        },
+        {
+          "focus": "button.cartessia-cz__add",
+          "inRegion": true,
+          "popupVisible": [],
+          "focusInPopup": false,
+          "values": "a",
+          "key": "Space"
+        }
+      ],
+      "announcements": {
+        "live": [
+          {
+            "t": 1798521231529,
+            "how": "text",
+            "politeness": "polite",
+            "region": "screen-reader-text",
+            "text": "Total: $17.00"
+          }
+        ],
+        "visualOnly": []
+      }
+    }
+  },
+  "load_ms": 40868
+}
