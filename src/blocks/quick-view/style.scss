@@ -35,7 +35,9 @@
 	border: none;
 	border-radius: 10px;
 	box-shadow: 0 12px 40px rgba( 0, 0, 0, 0.28 );
-	color: inherit;
+	/* The panel is always white, so its text can't inherit: inside a dark
+	   section the inherited colour would be light text on a white panel. */
+	color: #1e1e1e;
 	background: #fff;
 
 	&::backdrop {
@@ -104,13 +106,27 @@
 
 .cartessia-qv__add {
 	min-height: 44px;
+	cursor: pointer;
+}
+
+/*
+ * Theme first: the button carries .wp-element-button, so a theme's Global
+ * Styles for buttons apply. These values are only a fallback for themes with
+ * no button styles, kept at zero specificity with :where() so they never win.
+ */
+:where(.cartessia-qv__add) {
 	padding: 0.6rem 1.2rem;
 	border: none;
 	border-radius: 6px;
-	background: var(--cartessia-qv-accent, #2f6fed);
+	background: #2f6fed;
 	color: #fff;
-	cursor: pointer;
 	font-weight: 600;
+}
+
+/* An accent colour chosen in the block settings is deliberate, so it wins. */
+.cartessia-qv.has-accent .cartessia-qv__add {
+	background: var(--cartessia-qv-accent);
+	color: #fff;
 }
 
 .cartessia-qv__view {

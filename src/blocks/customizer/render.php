@@ -171,7 +171,7 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 	<div class="cartessia-cz__actions">
 		<button
 			type="button"
-			class="cartessia-cz__add"
+			class="cartessia-cz__add wp-element-button"
 			data-wp-on--click="actions.customizerAddToCart"
 		>
 			<?php echo esc_html( $cartessia_button_text ); ?>

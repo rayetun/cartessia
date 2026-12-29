@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cartessia — Accessible Product Blocks for WooCommerce 1.0.0\n"
+"Project-Id-Version: Cartessia — Accessible Product Blocks for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cartessia\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T10:42:29+00:00\n"
+"POT-Creation-Date: 2026-12-29T04:18:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cartessia\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: cartessia.php
-msgid "https://wordpress.org/plugins/cartessia/"
+msgid "https://cartessia.rayetun.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -53,7 +53,7 @@ msgstr ""
 
 #: build/blocks/customizer/render.php:43
 #: build/blocks/delivery-date/render.php:48
-#: build/blocks/quick-view/render.php:131
+#: build/blocks/quick-view/render.php:132
 #: build/blocks/customizer/index.js:1
 #: build/blocks/delivery-date/index.js:1
 msgid "Add to cart"
@@ -83,8 +83,8 @@ msgstr ""
 msgid "Delivery date"
 msgstr ""
 
-#: build/blocks/delivery-date/render.php:109
-#: includes/class-cartessia-store.php:137
+#: build/blocks/delivery-date/render.php:110
+#: includes/class-cartessia-store.php:165
 msgid "Choose a delivery date"
 msgstr ""
 
@@ -93,11 +93,11 @@ msgstr ""
 msgid "Quick view"
 msgstr ""
 
-#: build/blocks/quick-view/render.php:98
+#: build/blocks/quick-view/render.php:99
 msgid "Close"
 msgstr ""
 
-#: build/blocks/quick-view/render.php:135
+#: build/blocks/quick-view/render.php:136
 msgid "View full details"
 msgstr ""
 
@@ -126,13 +126,13 @@ msgstr ""
 
 #: includes/class-cartessia-customizer.php:130
 #: includes/class-cartessia-delivery.php:157
-#: includes/class-cartessia-store.php:128
+#: includes/class-cartessia-store.php:156
 msgid "Added to cart."
 msgstr ""
 
 #: includes/class-cartessia-customizer.php:135
 #: includes/class-cartessia-delivery.php:160
-#: includes/class-cartessia-store.php:129
+#: includes/class-cartessia-store.php:157
 msgid "Sorry, this could not be added to your cart."
 msgstr ""
 
@@ -151,7 +151,7 @@ msgstr ""
 
 #: includes/class-cartessia-settings.php:58
 #: includes/class-cartessia-settings.php:59
-#: includes/class-cartessia.php:94
+#: includes/class-cartessia.php:113
 msgid "Cartessia"
 msgstr ""
 
@@ -159,63 +159,77 @@ msgstr ""
 msgid "Add Cartessia blocks — Variation Swatches, Quick View, Live Product Customizer, Delivery Date Picker, and Wishlist — from the block inserter on any product or shop template. Every block is keyboard and screen-reader accessible out of the box."
 msgstr ""
 
-#: includes/class-cartessia-store.php:127
+#: includes/class-cartessia-store.php:155
 msgid "Product loaded."
 msgstr ""
 
-#: includes/class-cartessia-store.php:130
+#: includes/class-cartessia-store.php:158
 msgid "Please choose an option first."
 msgstr ""
 
 #. translators: %s: formatted total price.
-#: includes/class-cartessia-store.php:132
+#: includes/class-cartessia-store.php:160
 #, php-format
 msgid "Total: %s"
 msgstr ""
 
-#: includes/class-cartessia-store.php:133
+#: includes/class-cartessia-store.php:161
 msgid "Added to your wishlist."
 msgstr ""
 
-#: includes/class-cartessia-store.php:134
+#: includes/class-cartessia-store.php:162
 msgid "Removed from your wishlist."
 msgstr ""
 
 #. translators: %d: number of matching products.
-#: includes/class-cartessia-store.php:136
+#: includes/class-cartessia-store.php:164
 #, php-format
 msgid "%d products found."
 msgstr ""
 
-#: includes/class-cartessia-store.php:138
+#: includes/class-cartessia-store.php:166
 msgid "Previous month"
 msgstr ""
 
-#: includes/class-cartessia-store.php:139
+#: includes/class-cartessia-store.php:167
 msgid "Next month"
 msgstr ""
 
-#: includes/class-cartessia-store.php:140
+#: includes/class-cartessia-store.php:168
 msgid "This date is not available."
 msgstr ""
 
+#. translators: %s: name of the chosen swatch, e.g. "Blue".
+#: includes/class-cartessia-store.php:170
+#, php-format
+msgid "%s, selected"
+msgstr ""
+
+#: includes/class-cartessia-store.php:171
+msgid "No earlier delivery dates."
+msgstr ""
+
+#: includes/class-cartessia-store.php:172
+msgid "No later delivery dates."
+msgstr ""
+
 #. translators: %s: formatted date.
-#: includes/class-cartessia-store.php:142
+#: includes/class-cartessia-store.php:174
 #, php-format
 msgid "Selected delivery date: %s"
 msgstr ""
 
-#: includes/class-cartessia-store.php:143
+#: includes/class-cartessia-store.php:175
 msgid "Please choose a delivery date first."
 msgstr ""
 
-#: includes/class-cartessia-store.php:144
+#: includes/class-cartessia-store.php:176
 #: build/blocks/customizer/index.js:1
 msgid "Remove"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/class-cartessia-store.php:146
+#: includes/class-cartessia-store.php:178
 #, php-format
 msgid "Remove %s from your wishlist"
 msgstr ""
@@ -261,7 +275,7 @@ msgstr ""
 msgid "Not logged in."
 msgstr ""
 
-#: includes/class-cartessia.php:173
+#: includes/class-cartessia.php:192
 msgid "Cartessia needs WooCommerce to be active. Its blocks stay hidden until WooCommerce is enabled."
 msgstr ""
 

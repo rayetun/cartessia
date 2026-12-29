@@ -75,6 +75,7 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 <div
 	<?php echo wp_kses_data( $cartessia_wrapper ); ?>
 	data-wp-init="callbacks.initDatePicker"
+	data-cartessia-uid="<?php echo esc_attr( $cartessia_uid ); ?>"
 	data-cartessia-preset="<?php echo esc_attr( $cartessia_preset ); ?>"
 	data-cartessia-product="<?php echo esc_attr( (string) $cartessia_product->get_id() ); ?>"
 	data-cartessia-rules="<?php echo esc_attr( $cartessia_rules_json ); ?>"
@@ -115,7 +116,7 @@ $cartessia_wrapper = get_block_wrapper_attributes(
 	<p class="cartessia-dp__chosen" role="status" aria-live="polite"></p>
 
 	<div class="cartessia-dp__actions">
-		<button type="button" class="cartessia-dp__add" data-wp-on--click="actions.deliveryAddToCart">
+		<button type="button" class="cartessia-dp__add wp-element-button" data-wp-on--click="actions.deliveryAddToCart">
 			<?php echo esc_html( $cartessia_btn_text ); ?>
 		</button>
 	</div>

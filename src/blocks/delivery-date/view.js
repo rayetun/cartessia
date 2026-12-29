@@ -10,6 +10,7 @@
  */
 
 import { store, getElement, getConfig } from '@wordpress/interactivity';
+import { ajaxPost, notifyCartChanged } from '../../shared/requests';
 
 const pad = ( n ) => String( n ).padStart( 2, '0' );
 const toISO = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }`;
@@ -24,6 +25,47 @@ const addDays = ( d, n ) => {
 };
 
 /**
+ * Today's date in the store's timezone, as a local-midnight Date.
+ *
+ * Worked out in the browser, not baked into the HTML, so a page served from a
+ * full-page cache days later still offers the right window. Uses the named
+ * timezone when the browser knows it and falls back to the UTC offset.
+ *
+ * @param {Object} dates Store config `dates` (timezone, utcOffset in minutes).
+ * @return {Date|null} Today in the store's timezone, or null when unknown.
+ */
+const storeToday = ( dates ) => {
+	if ( ! dates ) {
+		return null;
+	}
+	const now = new Date();
+	if ( dates.timezone ) {
+		try {
+			const parts = new Intl.DateTimeFormat( 'en-CA', {
+				timeZone: dates.timezone,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit',
+			} ).formatToParts( now );
+			const get = ( type ) =>
+				Number( parts.find( ( p ) => p.type === type ).value );
+			return new Date( get( 'year' ), get( 'month' ) - 1, get( 'day' ) );
+		} catch ( e ) {
+			// Not an IANA name (e.g. "+05:30"): use the offset below.
+		}
+	}
+	if ( 'number' === typeof dates.utcOffset ) {
+		const shifted = new Date( now.getTime() + dates.utcOffset * 60000 );
+		return new Date(
+			shifted.getUTCFullYear(),
+			shifted.getUTCMonth(),
+			shifted.getUTCDate()
+		);
+	}
+	return null;
+};
+
+/**
  * An accessible month calendar built into one date-picker block.
  */
 class CartessiaCalendar {
@@ -33,8 +75,7 @@ class CartessiaCalendar {
 		this.container = wrapper.querySelector( '.cartessia-dp__calendar' );
 		this.chosenEl = wrapper.querySelector( '.cartessia-dp__chosen' );
 		this.announceEl = wrapper.querySelector( '.cartessia-dp__announce' );
-		this.min = wrapper.getAttribute( 'data-cartessia-min' );
-		this.max = wrapper.getAttribute( 'data-cartessia-max' );
+		this.uid = wrapper.getAttribute( 'data-cartessia-uid' ) || 'cartessia-dp';
 		try {
 			this.disabledDays = JSON.parse(
 				wrapper.getAttribute( 'data-cartessia-disabled' ) || '[]'
@@ -47,6 +88,31 @@ class CartessiaCalendar {
 		this.dates = cfg.dates;
 		this.i18n = cfg.i18n;
 
+		// The window comes from the signed rules plus "today" in the store's
+		// timezone, so it stays right on cached pages. The server re-checks the
+		// chosen date either way; the rendered min/max are only a fallback.
+		this.min = wrapper.getAttribute( 'data-cartessia-min' );
+		this.max = wrapper.getAttribute( 'data-cartessia-max' );
+		const today = storeToday( this.dates );
+		if ( today ) {
+			let rules = {};
+			try {
+				rules = JSON.parse(
+					wrapper.getAttribute( 'data-cartessia-rules' ) || '{}'
+				);
+			} catch ( e ) {
+				rules = {};
+			}
+			const lead = Math.max( 0, parseInt( rules.minLeadDays, 10 ) || 0 );
+			const span = Math.max( 1, parseInt( rules.maxDays, 10 ) || 365 );
+			this.min = toISO( addDays( today, lead ) );
+			this.max = toISO( addDays( today, span ) );
+			if ( this.native ) {
+				this.native.min = this.min;
+				this.native.max = this.max;
+			}
+		}
+
 		this.preset = wrapper.getAttribute( 'data-cartessia-preset' ) || 'inline';
 		this.toggle = wrapper.querySelector( '.cartessia-dp__toggle' );
 		this.toggleText = this.toggle
@@ -56,10 +122,12 @@ class CartessiaCalendar {
 		this.onDocClick = null;
 
 		this.selected = null;
-		const minDate = parseISO( this.min );
-		this.viewYear = minDate.getFullYear();
-		this.viewMonth = minDate.getMonth();
+		// Open on the month of the first date a shopper can actually pick, not
+		// the month of the earliest date (which can be almost all struck out).
 		this.focusISO = this.firstSelectableISO();
+		const firstDate = parseISO( this.focusISO );
+		this.viewYear = firstDate.getFullYear();
+		this.viewMonth = firstDate.getMonth();
 
 		if ( this.native ) {
 			this.native.setAttribute( 'hidden', '' );
@@ -83,6 +151,14 @@ class CartessiaCalendar {
 					this.openPopover();
 				}
 			} );
+			// Escape closes the popover from anywhere inside it, including the
+			// month buttons, not only from a date cell.
+			this.container.addEventListener( 'keydown', ( e ) => {
+				if ( 'Escape' === e.key && this.open ) {
+					e.preventDefault();
+					this.closePopover( true );
+				}
+			} );
 		} else {
 			this.container.hidden = false;
 		}
@@ -97,6 +173,12 @@ class CartessiaCalendar {
 		this.open = true;
 		this.focusCurrent();
 		this.onDocClick = ( e ) => {
+			// A month button is replaced when the calendar re-renders, so by
+			// the time this runs it's detached from the page. That's a click
+			// inside the calendar, not outside it.
+			if ( ! e.target.isConnected ) {
+				return;
+			}
 			if ( ! this.wrapper.contains( e.target ) ) {
 				this.closePopover( false );
 			}
@@ -165,14 +247,44 @@ class CartessiaCalendar {
 		}
 	}
 
-	makeNavButton( label, symbol, onClick ) {
+	makeNavButton( label, symbol, onClick, atLimit ) {
 		const btn = document.createElement( 'button' );
 		btn.type = 'button';
 		btn.className = 'cartessia-dp__nav';
 		btn.setAttribute( 'aria-label', label );
 		btn.textContent = symbol;
+		// At the edge of the allowed range the button stays focusable (so it
+		// doesn't vanish from the tab order mid-use) but is marked disabled.
+		if ( atLimit ) {
+			btn.setAttribute( 'aria-disabled', 'true' );
+		}
 		btn.addEventListener( 'click', onClick );
 		return btn;
+	}
+
+	/** Month index (year * 12 + month) for comparing months. */
+	monthKey( iso ) {
+		const d = parseISO( iso );
+		return d.getFullYear() * 12 + d.getMonth();
+	}
+
+	isFirstMonth() {
+		return this.viewYear * 12 + this.viewMonth <= this.monthKey( this.min );
+	}
+
+	isLastMonth() {
+		return this.viewYear * 12 + this.viewMonth >= this.monthKey( this.max );
+	}
+
+	/** Keep a date inside the allowed window. */
+	clamp( iso ) {
+		if ( iso < this.min ) {
+			return this.min;
+		}
+		if ( iso > this.max ) {
+			return this.max;
+		}
+		return iso;
 	}
 
 	render() {
@@ -183,11 +295,21 @@ class CartessiaCalendar {
 		const title = document.createElement( 'div' );
 		title.className = 'cartessia-dp__cal-title';
 		title.textContent = this.dates.months[ this.viewMonth ] + ' ' + this.viewYear;
-		title.id = ( this.wrapper.id || 'cartessia-dp' ) + '-cal-title';
+		title.id = this.uid + '-cal-title';
 		header.append(
-			this.makeNavButton( this.i18n.previousMonth, '‹', () => this.changeMonth( -1 ) ),
+			this.makeNavButton(
+				this.i18n.previousMonth,
+				'‹',
+				() => this.changeMonth( -1 ),
+				this.isFirstMonth()
+			),
 			title,
-			this.makeNavButton( this.i18n.nextMonth, '›', () => this.changeMonth( 1 ) )
+			this.makeNavButton(
+				this.i18n.nextMonth,
+				'›',
+				() => this.changeMonth( 1 ),
+				this.isLastMonth()
+			)
 		);
 
 		const table = document.createElement( 'table' );
@@ -292,6 +414,12 @@ class CartessiaCalendar {
 	}
 
 	changeMonth( delta ) {
+		if ( ( delta < 0 && this.isFirstMonth() ) || ( delta > 0 && this.isLastMonth() ) ) {
+			this.setAnnounce(
+				delta < 0 ? this.i18n.noEarlierDates : this.i18n.noLaterDates
+			);
+			return;
+		}
 		let m = this.viewMonth + delta;
 		let y = this.viewYear;
 		if ( m < 0 ) {
@@ -303,10 +431,17 @@ class CartessiaCalendar {
 		}
 		this.viewYear = y;
 		this.viewMonth = m;
-		this.focusISO = toISO( new Date( y, m, 1 ) );
+		this.focusISO = this.clamp( toISO( new Date( y, m, 1 ) ) );
 		this.render();
 		this.setAnnounce( this.dates.months[ m ] + ' ' + y );
-		this.focusCurrent();
+		// Keep focus on the month button the shopper pressed; the grid's
+		// single tab stop already sits on the new month's first allowed day.
+		const nav = this.container.querySelectorAll( '.cartessia-dp__nav' )[
+			delta < 0 ? 0 : 1
+		];
+		if ( nav ) {
+			nav.focus();
+		}
 	}
 
 	shiftMonth( iso, delta ) {
@@ -366,7 +501,13 @@ class CartessiaCalendar {
 		}
 		if ( target ) {
 			event.preventDefault();
-			this.moveFocus( target );
+			const clamped = this.clamp( target );
+			if ( clamped !== target ) {
+				this.setAnnounce(
+					target < this.min ? this.i18n.noEarlierDates : this.i18n.noLaterDates
+				);
+			}
+			this.moveFocus( clamped );
 		}
 	}
 
@@ -438,27 +579,18 @@ store( 'cartessia', {
 				return;
 			}
 
-			const body = new URLSearchParams();
-			body.set( 'action', 'cartessia_add_delivery' );
-			body.set( 'nonce', cfg.deliveryNonce );
-			body.set( 'product_id', wrapper.getAttribute( 'data-cartessia-product' ) );
-			body.set( 'rules', wrapper.getAttribute( 'data-cartessia-rules' ) );
-			body.set( 'sig', wrapper.getAttribute( 'data-cartessia-sig' ) );
-			body.set( 'date', date );
-
 			try {
-				const response = await fetch( cfg.ajaxUrl, { method: 'POST', body } );
-				const data = await response.json();
+				const data = await ajaxPost( 'cartessia_add_delivery', 'deliveryNonce', {
+					product_id: wrapper.getAttribute( 'data-cartessia-product' ),
+					rules: wrapper.getAttribute( 'data-cartessia-rules' ),
+					sig: wrapper.getAttribute( 'data-cartessia-sig' ),
+					date,
+				} );
 				if ( data && data.success ) {
 					if ( announce ) {
 						announce.textContent = data.data.message;
 					}
-					if ( window.jQuery ) {
-						window.jQuery( document.body ).trigger( 'wc_fragment_refresh' );
-					}
-					document.body.dispatchEvent(
-						new CustomEvent( 'wc-blocks_added_to_cart' )
-					);
+					notifyCartChanged();
 				} else if ( announce ) {
 					announce.textContent =
 						( data && data.data && data.data.message ) ||

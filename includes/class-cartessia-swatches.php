@@ -50,7 +50,44 @@ final class Cartessia_Swatches {
 	private function __construct() {
 		if ( self::auto_enhance_enabled() ) {
 			add_action( 'woocommerce_before_add_to_cart_form', array( $this, 'render_on_product' ) );
+			add_filter( 'render_block_data', array( $this, 'enter_options_block' ) );
+			add_filter( 'render_block_woocommerce/add-to-cart-with-options', array( $this, 'leave_options_block' ) );
 		}
+	}
+
+	/**
+	 * How deep we are inside WooCommerce's "Add to Cart + Options" block.
+	 *
+	 * That block fires the classic before-form hook but draws its own
+	 * accessible attribute pills, which Cartessia's swatches can't drive.
+	 * Adding ours there would show two pickers, and only one would count.
+	 *
+	 * @var int
+	 */
+	private $options_block_depth = 0;
+
+	/**
+	 * Note that the Add to Cart + Options block is about to render.
+	 *
+	 * @param array $block Parsed block.
+	 * @return array
+	 */
+	public function enter_options_block( $block ) {
+		if ( isset( $block['blockName'] ) && 'woocommerce/add-to-cart-with-options' === $block['blockName'] ) {
+			++$this->options_block_depth;
+		}
+		return $block;
+	}
+
+	/**
+	 * Note that the Add to Cart + Options block has finished rendering.
+	 *
+	 * @param string $content Block HTML.
+	 * @return string
+	 */
+	public function leave_options_block( $content ) {
+		$this->options_block_depth = max( 0, $this->options_block_depth - 1 );
+		return $content;
 	}
 
 	/**
@@ -101,6 +138,10 @@ final class Cartessia_Swatches {
 		global $product;
 
 		if ( ! $product instanceof WC_Product || ! $product->is_type( 'variable' ) ) {
+			return;
+		}
+
+		if ( $this->options_block_depth > 0 ) {
 			return;
 		}
 
@@ -166,7 +207,7 @@ final class Cartessia_Swatches {
 			data-wp-interactive="cartessia"
 			data-wp-init="callbacks.initSwatches"
 			data-cartessia-product="<?php echo esc_attr( (string) $product->get_id() ); ?>"
-			data-wp-context="<?php echo esc_attr( wp_json_encode( array( 'productId' => $product->get_id() ) ) ); ?>"
+			data-wp-context="<?php echo esc_attr( wp_json_encode( array( 'productId' => $product->get_id(), 'announcement' => '' ) ) ); ?>"
 		>
 			<?php foreach ( $groups as $index => $group ) : ?>
 				<?php $label_id = $uid . '-label-' . $index; ?>
@@ -217,7 +258,7 @@ final class Cartessia_Swatches {
 					</div>
 				</div>
 			<?php endforeach; ?>
-			<div class="screen-reader-text" role="status" aria-live="polite" data-wp-text="state.announcement"></div>
+			<div class="screen-reader-text" role="status" aria-live="polite" data-wp-text="context.announcement"></div>
 		</div>
 		<?php
 	}

@@ -76,7 +76,26 @@ final class Cartessia {
 		}
 
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
+		add_filter( 'block_type_metadata', array( $this, 'version_block_assets' ) );
 		add_action( 'init', array( $this, 'register_blocks' ), 20 );
+	}
+
+	/**
+	 * Version Cartessia's block assets with the plugin version.
+	 *
+	 * WordPress adds a block.json "version" to its stylesheet URLs as ?ver=.
+	 * Tying it to the plugin version means browsers and page caches fetch the
+	 * new CSS after every update, instead of keeping the old file. Only
+	 * Cartessia's own blocks are touched.
+	 *
+	 * @param array<string,mixed> $metadata Block metadata from block.json.
+	 * @return array<string,mixed>
+	 */
+	public function version_block_assets( $metadata ) {
+		if ( ! empty( $metadata['file'] ) && 0 === strpos( wp_normalize_path( $metadata['file'] ), wp_normalize_path( CARTESSIA_DIR ) ) ) {
+			$metadata['version'] = CARTESSIA_VERSION;
+		}
+		return $metadata;
 	}
 
 	/**

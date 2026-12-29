@@ -7,8 +7,10 @@
 /.github
 /.wordpress-org
 /.playground
+/tools
 /node_modules
 /.gitignore
+/.gitattributes
 /.distignore
 /.editorconfig
 /README.md

@@ -9,6 +9,7 @@
  */
 
 import { store, getElement, getContext, getConfig } from '@wordpress/interactivity';
+import { ajaxPost, notifyCartChanged } from '../../shared/requests';
 
 /**
  * Format a number as a WooCommerce-style price string.
@@ -163,29 +164,18 @@ store( 'cartessia', {
 			}
 
 			const textField = wrapper.querySelector( '.cartessia-cz__text' );
-			const body = new URLSearchParams();
-			body.set( 'action', 'cartessia_add_custom' );
-			body.set( 'nonce', cfg.customizerNonce );
-			body.set( 'product_id', wrapper.getAttribute( 'data-cartessia-product' ) );
-			body.set( 'config', wrapper.getAttribute( 'data-cartessia-config' ) );
-			body.set( 'sig', wrapper.getAttribute( 'data-cartessia-sig' ) );
-			body.set( 'text', textField ? textField.value : '' );
-			body.set( 'option', String( context.optionIndex ) );
 
 			try {
-				const response = await fetch( cfg.ajaxUrl, {
-					method: 'POST',
-					body,
+				const data = await ajaxPost( 'cartessia_add_custom', 'customizerNonce', {
+					product_id: wrapper.getAttribute( 'data-cartessia-product' ),
+					config: wrapper.getAttribute( 'data-cartessia-config' ),
+					sig: wrapper.getAttribute( 'data-cartessia-sig' ),
+					text: textField ? textField.value : '',
+					option: String( context.optionIndex ),
 				} );
-				const data = await response.json();
 				if ( data && data.success ) {
 					context.announce = data.data.message;
-					if ( window.jQuery ) {
-						window.jQuery( document.body ).trigger( 'wc_fragment_refresh' );
-					}
-					document.body.dispatchEvent(
-						new CustomEvent( 'wc-blocks_added_to_cart' )
-					);
+					notifyCartChanged();
 				} else {
 					context.announce =
 						( data && data.data && data.data.message ) ||

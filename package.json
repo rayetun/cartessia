@@ -1,6 +1,6 @@
 {
 	"name": "cartessia",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "Cartessia — accessible WooCommerce blocks (swatches, quick view, product customizer, delivery date picker, wishlist) built on the WordPress Interactivity API to WCAG 2.2 AA.",
 	"license": "GPL-2.0-or-later",

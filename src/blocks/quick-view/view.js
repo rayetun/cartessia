@@ -9,6 +9,11 @@
 
 import { store, getElement, getConfig } from '@wordpress/interactivity';
 import { registerSwatchActions } from '../../shared/swatches-interactivity';
+import {
+	storeApiFetch,
+	errorMessage,
+	notifyCartChanged,
+} from '../../shared/requests';
 
 registerSwatchActions();
 
@@ -123,26 +128,22 @@ const { state } = store( 'cartessia', {
 			}
 
 			try {
-				const response = await fetch(
-					cfg.storeApiRoot + 'cart/add-item',
-					{
-						method: 'POST',
-						headers: {
-							'Content-Type': 'application/json',
-							Nonce: cfg.nonce,
-						},
-						body: JSON.stringify( body ),
-					}
-				);
+				const response = await storeApiFetch( 'cart/add-item', {
+					method: 'POST',
+					body,
+				} );
 
 				if ( response.ok ) {
 					state.qvAnnouncement = cfg.i18n.addedToCart;
 					// Let WooCommerce cart/mini-cart blocks refresh if present.
-					document.body.dispatchEvent(
-						new CustomEvent( 'wc-blocks_added_to_cart' )
-					);
+					notifyCartChanged();
 				} else {
-					state.qvAnnouncement = cfg.i18n.addToCartError;
+					// Say what WooCommerce said (out of stock, a variation that
+					// no longer exists, ...) rather than a generic failure.
+					state.qvAnnouncement = await errorMessage(
+						response,
+						cfg.i18n.addToCartError
+					);
 				}
 			} catch ( e ) {
 				state.qvAnnouncement = cfg.i18n.addToCartError;

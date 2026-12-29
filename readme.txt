@@ -3,9 +3,9 @@ Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
 Tags:              variation swatches, quick view, wishlist, woocommerce, accessibility
 Requires at least: 6.5
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,8 @@ Most third-party swatch, quick-view, and wishlist plugins quietly break keyboard
 
 Cartessia is built the modern WordPress way — the **Interactivity API**, **Block API v3** (`block.json`), and **server-side rendering**. No jQuery, no framework runtime on your shop pages, and each block's script loads only where it's used. Every block renders on the server and is only *enhanced* by a little JavaScript, so it holds up for screen readers, search engines, and slow connections.
 
+👉 **[See the live demo](https://cartessia.rayetun.com/)**: a demo store built only with Cartessia's blocks.
+
 🧪 **Try it before you install:** click **Live Preview** at the top of this page to open a demo store with every block on one page, right in your browser. Use it with only your keyboard.
 
 = 🧱 The Blocks =
@@ -26,7 +28,7 @@ Cartessia is built the modern WordPress way — the **Interactivity API**, **Blo
 * 🎨 **Variation Swatches** — turn WooCommerce variation dropdowns into **colour, image, and button swatches**. A real radio-group (arrow-key navigable, selection announced), never colour alone — every swatch keeps an accessible name. It drives WooCommerce's own variation form, so add-to-cart, price, and stock stay correct, and a **no-JS fallback** keeps the native dropdowns working.
 * 🪟 **Quick View** — open product details in an **accessible modal** without leaving the page. Built on the native `<dialog>` element: focus moved in and **returned** to the trigger, Escape always closes, background made inert — no focus-trap hacks. Swatches work inside the modal and add-to-cart goes through the WooCommerce **Store API**. Three presets: **Centered, Side, Compact**.
 * 🧰 **Live Product Customizer** — let customers **personalise a product** with a custom-text field and priced add-on options, with the **live total announced to screen readers**. Prices are **server-authoritative** (HMAC-signed), so the browser can't tamper with them, and the customer's choices carry through to the **cart, checkout, and the order** (and its emails).
-* 📅 **Accessible Delivery Date Picker** — let customers choose a **delivery date** on the product page. A real **ARIA grid calendar** with full keyboard support, disabled dates announced, and locale-aware month and weekday names plus your site's start-of-week — with a native `<input type="date">` fallback. Your rules (**minimum lead time, booking window, disabled weekdays**) are enforced **on the server**, and the chosen date is saved to the cart and the order. Three presets: **Calendar, Dropdown, Popover**.
+* 📅 **Accessible Delivery Date Picker** — let customers choose a **delivery date** on the product page. A real **ARIA grid calendar** with full keyboard support, disabled dates announced, and locale-aware month and weekday names plus your site's start-of-week — with a native `<input type="date">` fallback. Your rules (**minimum lead time, booking window, disabled weekdays**) are enforced **on the server**, and the chosen date is saved to the cart and the order. Three presets: **Popover, Inline, Compact**.
 * 💗 **Wishlist** — a **save-for-later** toggle for any product. It uses `aria-pressed` and changes its name to "Remove …" when saved (**never colour alone**). **Guests** are saved in their browser; **logged-in customers** are saved to their account and follow them across devices. A companion **Wishlist** display block lists saved products with a remove button on each. Three presets: **Heart, Outline, Text**.
 
 Every block on a page shares one Interactivity API store, so selecting a swatch or saving to the wishlist updates everywhere live, without a reload.
@@ -131,16 +133,33 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/c
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: 📅 The delivery calendar now opens on the first month with a date you can pick. Before, late in a month it could open on a month with every date struck out.
+* Fix: 📅 The calendar's month buttons stop at the first and last month of your booking window, and say so to screen readers. Arrow keys and Page Up/Down stay inside the window too.
+* Fix: 📅 In the Popover layout, changing the month no longer closes the calendar, and Escape closes it from the month buttons as well.
+* Fix: 📅 Two delivery date pickers on one page no longer share an ID.
+* Fix: 📅 On pages served from a full-page cache, the calendar works out today's date in your store's timezone instead of using the day the page was cached.
+* Fix: 🛒 Add to cart from Quick View, the Customizer and the Delivery Date Picker keeps working on cached pages: an expired security token is refreshed once and the request retried.
+* Fix: 🛒 Quick View now announces WooCommerce's own reason when an item can't be added (for example, out of stock), instead of a general error.
+* Fix: 🎨 Swatches in a Quick View on a product page no longer change that page's own variation dropdowns, and two swatch sets on one page no longer announce each other's changes. The "selected" announcement is now translatable.
+* Fix: 🎨 On product pages built with WooCommerce's newer "Add to Cart + Options" block, Cartessia no longer adds a second set of swatches beside WooCommerce's own attribute buttons. The classic Add to Cart form keeps Cartessia's swatches.
+* Tweak: 🎨 Add to cart buttons follow your theme's button styles (Global Styles). Themes without button styles keep the previous look. A Quick View accent colour still wins.
+* Tweak: Block stylesheets are versioned with the plugin, so browsers load the new CSS after an update.
+* Compatibility: tested with WordPress 7.2 and WooCommerce 11.4.
+
 = 🎉 1.0.0 =
 * Initial release — five accessible WooCommerce blocks, each to WCAG 2.2 AA with multiple design presets:
 * New: 🎨 **Variation Swatches** — colour/image/button swatches with real radio-group semantics, roving-tabindex keyboard support, accessible names (never colour alone), and a no-JS fallback. Colours and images set per attribute term.
 * New: 🪟 **Quick View** — an accessible product modal on the native `<dialog>` element (focus moved in and returned, Escape to close, background inert), with in-modal swatches and Store API add-to-cart. Presets: Centered, Side, Compact.
 * New: 🧰 **Live Product Customizer** — custom-text and priced add-on options with a screen-reader-announced live total; HMAC-signed, server-authoritative pricing; choices carried into cart, checkout, and the order.
-* New: 📅 **Accessible Delivery Date Picker** — an ARIA-grid calendar with a native date-input fallback, full keyboard support, announced disabled dates, locale-aware month/weekday names and start-of-week, and server-enforced lead-time/window/disabled-weekday rules saved to the order. Presets: Calendar, Dropdown, Popover.
+* New: 📅 **Accessible Delivery Date Picker** — an ARIA-grid calendar with a native date-input fallback, full keyboard support, announced disabled dates, locale-aware month/weekday names and start-of-week, and server-enforced lead-time/window/disabled-weekday rules saved to the order. Presets: Popover, Inline, Compact.
 * New: 💗 **Wishlist** — an `aria-pressed` save toggle (name changes to "Remove …" when saved) with guest (localStorage) and logged-in (user account) storage, plus a companion Wishlist display block. Presets: Heart, Outline, Text.
 * Built on the WordPress Interactivity API, Block API v3, and server-side rendering. HPOS-safe (WooCommerce CRUD only), cache-friendly, RTL-ready, dark-mode and reduced-motion aware. No telemetry and no external services.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Delivery calendar fixes (opens on the first bookable month, stays inside your booking window), add to cart that keeps working on cached pages, and buttons that follow your theme's styles.
 
 = 1.0.0 =
 First public release of Cartessia — five accessible WooCommerce blocks (variation swatches, quick view, product customizer, delivery date picker, and wishlist).

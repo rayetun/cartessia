@@ -61,7 +61,8 @@ $cartessia_wrapper_args = array(
 );
 $cartessia_style = '';
 if ( '' !== $cartessia_accent ) {
-	$cartessia_style .= '--cartessia-qv-accent:' . $cartessia_accent . ';';
+	$cartessia_style                 .= '--cartessia-qv-accent:' . $cartessia_accent . ';';
+	$cartessia_wrapper_args['class'] .= ' has-accent';
 }
 if ( '' !== $cartessia_close ) {
 	$cartessia_style .= '--cartessia-qv-close:' . $cartessia_close . ';';
@@ -125,7 +126,7 @@ $cartessia_wrapper = get_block_wrapper_attributes( $cartessia_wrapper_args );
 					<div class="cartessia-qv__actions">
 						<button
 							type="button"
-							class="cartessia-qv__add"
+							class="cartessia-qv__add wp-element-button"
 							data-wp-on--click="actions.quickViewAddToCart"
 						>
 							<?php esc_html_e( 'Add to cart', 'cartessia' ); ?>

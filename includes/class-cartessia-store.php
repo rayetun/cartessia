@@ -61,6 +61,29 @@ final class Cartessia_Store {
 	 */
 	private function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'seed_config' ) );
+		add_action( 'wp_ajax_cartessia_nonces', array( $this, 'send_fresh_nonces' ) );
+		add_action( 'wp_ajax_nopriv_cartessia_nonces', array( $this, 'send_fresh_nonces' ) );
+	}
+
+	/**
+	 * AJAX: hand out fresh nonces for a page that came from a full-page cache.
+	 *
+	 * The nonces printed into a cached page can be older than WordPress
+	 * accepts. The view modules call this once after a 403, then retry. It
+	 * only issues nonces for the current visitor; each handler still verifies
+	 * its own nonce as before.
+	 *
+	 * @return void
+	 */
+	public function send_fresh_nonces() {
+		nocache_headers();
+		wp_send_json_success(
+			array(
+				'customizerNonce' => wp_create_nonce( 'cartessia_customizer' ),
+				'deliveryNonce'   => wp_create_nonce( 'cartessia_delivery' ),
+				'wishlistNonce'   => wp_create_nonce( 'cartessia_wishlist' ),
+			)
+		);
 	}
 
 	/**
@@ -120,6 +143,11 @@ final class Cartessia_Store {
 					'weekdaysShort' => $cartessia_weekdays_short,
 					'weekdaysFull'  => $cartessia_weekdays_full,
 					'firstDay'      => (int) get_option( 'start_of_week', 0 ),
+					// Lets the calendar work out "today" in the store's
+					// timezone in the browser, so cached pages don't offer
+					// yesterday's window.
+					'timezone'      => wp_timezone_string(),
+					'utcOffset'     => (int) round( (float) get_option( 'gmt_offset', 0 ) * 60 ),
 				),
 				// Screen-reader announcement strings, translated server-side so
 				// the view module never hardcodes English.
@@ -138,6 +166,10 @@ final class Cartessia_Store {
 					'previousMonth'  => __( 'Previous month', 'cartessia' ),
 					'nextMonth'      => __( 'Next month', 'cartessia' ),
 					'unavailableDate' => __( 'This date is not available.', 'cartessia' ),
+					/* translators: %s: name of the chosen swatch, e.g. "Blue". */
+					'swatchSelected'  => __( '%s, selected', 'cartessia' ),
+					'noEarlierDates'  => __( 'No earlier delivery dates.', 'cartessia' ),
+					'noLaterDates'    => __( 'No later delivery dates.', 'cartessia' ),
 					/* translators: %s: formatted date. */
 					'dateSelected'   => __( 'Selected delivery date: %s', 'cartessia' ),
 					'chooseDateFirst' => __( 'Please choose a delivery date first.', 'cartessia' ),

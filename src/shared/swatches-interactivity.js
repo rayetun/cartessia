@@ -6,7 +6,7 @@
  * behave identically on a product page and inside a Quick View dialog.
  */
 
-import { store, getElement } from '@wordpress/interactivity';
+import { store, getElement, getContext, getConfig } from '@wordpress/interactivity';
 
 /**
  * Update selection state within a group without touching the native <select>.
@@ -31,25 +31,78 @@ function markChecked( radio ) {
 }
 
 /**
+ * Find the native WooCommerce variation <select> that a swatch group drives.
+ *
+ * Looks only inside the variation form of the same product, so a Quick View
+ * dialog on a product page (or two products on one page) never drives the
+ * wrong dropdown. Swatches inside a dialog drive no select at all: the dialog
+ * reads its own selection when adding to the cart.
+ *
+ * @param {HTMLElement} group The radiogroup (carries data-cartessia-attr).
+ * @return {HTMLSelectElement|null} The select, or null.
+ */
+function findNativeSelect( group ) {
+	const attrName = group.getAttribute( 'data-cartessia-attr' );
+	if ( ! attrName || group.closest( 'dialog' ) ) {
+		return null;
+	}
+	const selector = 'select[name="' + CSS.escape( attrName ) + '"]';
+	const root = group.closest( '[data-cartessia-product]' );
+	const productId = root ? root.getAttribute( 'data-cartessia-product' ) : '';
+	if ( productId ) {
+		const form = document.querySelector(
+			'form.variations_form[data-product_id="' + CSS.escape( productId ) + '"]'
+		);
+		if ( form ) {
+			return form.querySelector( selector );
+		}
+	}
+	const nearby = group.closest( 'form.variations_form' );
+	return nearby ? nearby.querySelector( selector ) : null;
+}
+
+/**
  * Drive WooCommerce's native variation <select> from the swatch selection.
  *
  * @param {HTMLElement} group The radiogroup (carries data-cartessia-attr).
  * @param {HTMLElement} radio The chosen radio (carries data-cartessia-value).
  */
 function mirrorToNativeSelect( group, radio ) {
-	const attrName = group.getAttribute( 'data-cartessia-attr' );
-	const value = radio.getAttribute( 'data-cartessia-value' );
-	if ( ! attrName ) {
-		return;
-	}
-
-	const select = document.querySelector( 'select[name="' + attrName + '"]' );
+	const select = findNativeSelect( group );
 	if ( ! select ) {
 		return;
 	}
 
-	select.value = value;
+	select.value = radio.getAttribute( 'data-cartessia-value' );
 	select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+}
+
+/**
+ * The "<name>, selected" announcement, translated.
+ *
+ * @param {HTMLElement} radio The chosen radio.
+ * @return {string} Announcement text, or '' when the radio has no name.
+ */
+function selectedText( radio ) {
+	const label = radio.textContent.trim();
+	if ( ! label ) {
+		return '';
+	}
+	const i18n = ( getConfig( 'cartessia' ) || {} ).i18n || {};
+	return ( i18n.swatchSelected || '%s, selected' ).replace( '%s', label );
+}
+
+/**
+ * Announce in this swatch set's own live region (one per instance, so two
+ * swatch sets on a page don't both speak).
+ *
+ * @param {string} text Announcement.
+ */
+function announce( text ) {
+	const context = getContext();
+	if ( context && text ) {
+		context.announcement = text;
+	}
 }
 
 /**
@@ -96,10 +149,7 @@ export function registerSwatchActions() {
 	}
 	registered = true;
 
-	const { state } = store( 'cartessia', {
-		state: {
-			announcement: '',
-		},
+	store( 'cartessia', {
 		callbacks: {
 			/**
 			 * On hydration: hide the native variation dropdowns the swatches now
@@ -111,13 +161,7 @@ export function registerSwatchActions() {
 				const groups = ref.querySelectorAll( '[role="radiogroup"]' );
 
 				groups.forEach( ( group ) => {
-					const attr = group.getAttribute( 'data-cartessia-attr' );
-					if ( ! attr ) {
-						return;
-					}
-					const select = document.querySelector(
-						'select[name="' + attr + '"]'
-					);
+					const select = findNativeSelect( group );
 					if ( ! select ) {
 						return;
 					}
@@ -146,10 +190,7 @@ export function registerSwatchActions() {
 			selectSwatch() {
 				const { ref } = getElement();
 				selectRadio( ref );
-				const label = ref.textContent.trim();
-				if ( label ) {
-					state.announcement = label + ', selected';
-				}
+				announce( selectedText( ref ) );
 			},
 			onKeydown( event ) {
 				const { ref } = getElement();
@@ -168,8 +209,7 @@ export function registerSwatchActions() {
 					case 'Enter':
 						event.preventDefault();
 						selectRadio( ref );
-						state.announcement =
-							ref.textContent.trim() + ', selected';
+						announce( selectedText( ref ) );
 						return;
 					default:
 						return;
@@ -179,8 +219,7 @@ export function registerSwatchActions() {
 					event.preventDefault();
 					selectRadio( target );
 					target.focus();
-					state.announcement =
-						target.textContent.trim() + ', selected';
+					announce( selectedText( target ) );
 				}
 			},
 		},
